@@ -1,0 +1,234 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" type="text/css" href="css/style.css"/>
+	
+    <link rel="stylesheet" type="text/css" href="js/treeview/jquery.treeview.css"/>
+	<link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.4/leaflet.css" /> 
+	<script type="text/javascript" src="js/treeview/jquery.treeview.js"></script>
+    <script type="text/javascript" src="js/jquery.svg.js"></script>
+    <script type="text/javascript" src="js/jquery.drawinglibrary.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.8.1.min.js"></script>
+	<script type="text/javascript" src="js/jquery-ui-1.8.16.custom.min.js"></script>
+	<script type="text/javascript" src="http://openlayers.org/api/OpenLayers.js"></script>
+	
+		<link rel="stylesheet" href="js/treeview/jquery.treeview.css" />
+	<link rel="stylesheet" href="screen.css" />
+	
+	<script src="js/treeview/lib/jquery.js" type="text/javascript"></script>
+	<script src="js/treeview/lib/jquery.cookie.js" type="text/javascript"></script>
+	<script src="js/treeview/jquery.treeview.js" type="text/javascript"></script>
+	
+	<script type="text/javascript">
+			$(document).ready(function(){
+				//info panel animation
+				$(".button").toggle(function() {
+					$('#panel').stop().animate({top:'100px',height:"200px", opacity:0.9}, 250);
+					},
+   				function(){ //when the #tab is next clicked
+     	 			$('#panel').stop().animate({top:'-100px',height:0, opacity:0.0}, 250); //slide the #panel back to a width of 0
+				});
+				
+				//riverpanel
+				$("#riverDifButton").toggle(function() {
+					$('#riverDifPanel').stop().animate({right:'300px',width:"580px", opacity:0.9}, 250);
+					},
+   				function(){ //when the #tab is next clicked
+     	 			$('#riverDifPanel').stop().animate({right:'-550px',width:0, opacity:0.0}, 250); //slide the #panel back to a width of 0
+				});
+				
+				//treeview
+				$("#red").treeview({
+					animated: "fast",
+					collapsed: true,
+					unique: false,
+					persist: "cookie",
+					toggle: function() {
+						window.console && console.log("%o was toggled", this);
+					}
+				});
+				
+				
+				$("#cb_layer_joed").change(function(){
+					if($(this).is(':checked')){
+						map.addLayer('joed');
+					} else {
+						map.removeLayer('joed');
+					}
+					
+				});
+			});	
+			
+		</script>
+    <title>Estonian Water Information System</title>
+</head>
+
+<body>
+<div id="header-bg">
+
+<div id="header-mid">
+	<a href="http://ewis.era.ee"><div id="logo"></div></a>
+</div>
+<ul class="tabs">
+	<li><a href="" class="button">Projektist</a></li>
+</ul>
+</div>
+<div id="map" ></div> 
+<div id="panel">
+		Tallinna Tehnikaülikooli (TTÜ) ning Keskkonnateabe Keskuse (KTK) ühisel koostööl,
+		moodustati 2011 aastal kahest kogenud juhendajast, üks TTÜst ning teine KTKst ja viiest
+		esimese kursuse IT-tudengist töörühm ning eesmärgiks oli õpetada välja töörühm piisava
+		ettevalmistusega, et projekteerima ning arendama hakata ühtset Eesti pinnavete infosüsteemi.
+
+</div>
+<div id="riverDifPanel">
+<iframe src="apps/riverDemo.html" id="riverDifIframe" frameborder='0'>Brauser ei toeta iframe</iframe>
+</div>
+
+<div id="right-panel">
+	<ul id="red" class="treeview">
+	<li><span>Kihid</span>
+		<ul>
+
+			<li><input id="cb_layer_joed" type="checkbox" checked /><span>Jõed</span></li>
+			<li><input id="cb_layer_jarved" type="checkbox" /><span>Järved</span></li>
+		</ul>
+	</li>
+	<li><span>Rakendused</span>
+		<ul>
+			<li><a id="riverDifButton">Jõe segunenud ristlõike kaugus</a></li>
+			<li><span>Wennerblom</span></li>
+		</ul>
+
+	</ul>
+</div>
+
+
+
+
+
+<script src="http://cdn.leafletjs.com/leaflet-0.4/leaflet.js"></script>
+<script type="text/javascript" src="http://tile.cloudmade.com/wml/latest/web-maps-lite.js"></script>
+<script type="text/javascript">
+
+		
+		var map, popup;
+		var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+			layers: 'ewis:KR_jarv_marts2011',
+			format: 'image/png',
+			transparent: true
+		});
+		var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+			layers: 'ewis:KR_vooluvesi_aprill2011',
+			format: 'image/png',
+			transparent: true
+		});
+		var cloudmadeUrl = 'http://{s}.tile.cloudmade.com/BC9A493B41014CAABB98F0471D759707/997/256/{z}/{x}/{y}.png',
+			cloudmadeAttribution = 'Map data &copy; 2011 OpenStreetMap contributors, Imagery &copy; 2011 CloudMade',
+			cloudmade = new L.TileLayer(cloudmadeUrl, {maxZoom: 20, attribution: cloudmadeAttribution});
+		
+		var mapquestUrl = 'http://otile{s}.mqcdn.com/tiles/1.0.0/osm/{z}/{x}/{y}.png',
+			mapquestAttribution = "Data CC-By-SA by <a href='http://openstreetmap.org/' target='_blank'>OpenStreetMap</a>, Tiles Courtesy of <a href='http://open.mapquest.com' target='_blank'>MapQuest</a>",
+			mapquest = new L.TileLayer(mapquestUrl, {maxZoom: 20, attribution: mapquestAttribution, subdomains: ['1','2','3','4']});
+
+		var baseLayers = {
+			"CloudMade": cloudmade,
+			"MapQuest": mapquest
+		};
+
+		var overlays = {
+			"Jõed": vooluvesi,
+			"Järved": jarv
+		};
+
+		
+		map = new L.Map('map', {
+			center: new L.LatLng(58.5, 25), 
+			zoom: 8,
+			maxZoom: 15,
+			layers: [mapquest, vooluvesi],
+			zoomControl: true
+		});
+		L.control.layers(baseLayers, overlays).addTo(map);
+		map.addEventListener('click', onMapClick);
+		
+		popup = new L.Popup({
+			maxWidth: 400
+		});
+		
+		function onMapClick(e) {
+			
+			var latlngStr = '(' + e.latlng.lat.toFixed(3) + ', ' + e.latlng.lng.toFixed(3) + ')';
+			var BBOX = map.getBounds()._southWest.lng+","+map.getBounds()._southWest.lat+","+map.getBounds()._northEast.lng+","+map.getBounds()._northEast.lat;
+			var WIDTH = map.getSize().x;
+			var HEIGHT = map.getSize().y;
+			var X = map.layerPointToContainerPoint(e.layerPoint).x;
+			var Y = map.layerPointToContainerPoint(e.layerPoint).y;
+			if($("#cb_layer_jarved").is(':checked')){
+			var layername = 'ewis:KR_jarv_marts2011';
+			} else { 
+			var layername = 'ewis:KR_vooluvesi_aprill2011';
+			}
+			var URL = 'http://ewis.servebeer.com/geoserver/ewis/wms?SERVICE=WMS&VERSION=1.1.0&REQUEST=GetFeatureInfo&LAYERS='+layername+'&QUERY_LAYERS='+layername+'&STYLES=&BBOX='+BBOX+'&FEATURE_COUNT=5&HEIGHT='+HEIGHT+'&WIDTH='+WIDTH+'&FORMAT=image%2Fpng&INFO_FORMAT=text%2Fhtml&SRS=EPSG%3A4326&X='+X+'&Y='+Y;
+			//alert(URL);
+			popup.setLatLng(e.latlng);
+			popup.setContent("<br/><iframe src='"+URL+"' width='950' height='150' frameborder='0'><p>Your browser does not support iframes.</p></iframe>");
+
+			map.openPopup(popup);
+
+		}
+		function highlightFeature(e) {
+			var layer = e.target;
+
+			layer.setStyle({
+				weight: 5,
+				color: '#666',
+				dashArray: '',
+				fillOpacity: 0.7
+			});
+
+			if (!L.Browser.ie && !L.Browser.opera) {
+				layer.bringToFront();
+			}
+		}
+
+		function resetHighlight(e) {
+			geojson.resetStyle(e.target);
+		}
+		
+		$("#cb_layer_joed").change(function(){
+			if($(this).is(':checked')){
+				map.addLayer(vooluvesi);
+			} else {
+				map.removeLayer(vooluvesi);
+			}
+		});
+		
+		$("#cb_layer_jarved").change(function(){
+			if($(this).is(':checked')){
+				map.addLayer(jarv);
+			} else {
+				map.removeLayer(jarv);
+			}
+		});
+		
+		$("#cb_layer_cloud").change(function(){
+			if($(this).is(':checked')){
+				map.addLayer(cloudmade, true);
+			} else {
+				map.removeLayer(cloudmade);
+			}
+		});
+		
+		$("#cb_layer_mapquest").change(function(){
+			if($(this).is(':checked')){
+				map.addLayer(mapquest, true);
+			} else {
+				map.removeLayer(mapquest);
+			}
+		});
+ </script>
+   
+</body>
+</html>
