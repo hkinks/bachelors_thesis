@@ -10,6 +10,10 @@ import java.io.InputStreamReader;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+
+/**
+ * Proxy service for querying map feature info from geoserver.
+ */
 @Path("getfeatureinfo")
 @Produces("application/json")
 public class GetFeatureInfoResource {
@@ -37,9 +41,9 @@ public class GetFeatureInfoResource {
                 "&x=" + x +
                 "&y=" + y);
 
+        /*Read url into output string*/
         String output = "";
 
-        /**/
         try {
             BufferedReader in = new BufferedReader(new InputStreamReader(url.openStream()));
             String inputLine;
