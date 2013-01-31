@@ -1,3 +1,4 @@
+<!--suppress AntResolveInspection -->
 <project xmlns:ivy="antlib:org.apache.ivy.ant" name="ewis" default="fetch-jars">
     <property name="ivy.version" value="2.2.0"/>
     <property name="src.dir" value="src"/>
@@ -57,11 +58,38 @@
     </target>
 
     <target name="run" depends="jar">
-        <java fork="true" classname="${main-class}">
+        <java fork="true" spawn="true" classname="${main-class}">
             <classpath>
                 <path location="${jar.dir}/${ant.project.name}.jar"/>
             </classpath>
         </java>
     </target>
+
+    <target name="kill">
+        <!--Find PID-->
+        <exec executable="jps">
+            <arg value="-l"/>
+            <redirector outputproperty="pid">
+                <outputfilterchain>
+                    <linecontains>
+                        <contains value="Launcher"/>
+                    </linecontains>
+                    <replacestring from=" Launcher"/>
+                </outputfilterchain>
+            </redirector>
+        </exec>
+        <!--Kill process on windows-->
+        <exec executable="taskkill" osfamily="winnt">
+            <arg value="/F"/>
+            <arg value="/PID"/>
+            <arg value="${pid}"/>
+        </exec>
+        <!--Kill process on unix-->
+        <exec executable="kill" osfamily="unix">
+            <arg value="-9"/>
+            <arg value="${pid}"/>
+        </exec>
+    </target>
+
 
 </project>
