@@ -1,5 +1,5 @@
 <!--suppress AntResolveInspection -->
-<project xmlns:ivy="antlib:org.apache.ivy.ant" name="ewis" default="fetch-jars">
+<project xmlns:ivy="antlib:org.apache.ivy.ant" name="ewis" default="run">
     <property name="ivy.version" value="2.2.0"/>
     <property name="src.dir" value="src"/>
     <property name="build.dir" value="build"/>
@@ -34,7 +34,7 @@
 
     <target name="compile">
         <mkdir dir="${classes.dir}"/>
-        <javac srcdir="${src.dir}" destdir="${classes.dir}" classpathref="classpath" encoding="utf-8"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" classpathref="classpath"/>
 
         <!--Copies log4j config file to classes dir to be included in jar-->
         <copy todir="${classes.dir}">
@@ -59,7 +59,9 @@
 
     <target name="run" depends="jar">
         <java fork="true" spawn="true" classname="${main-class}">
+            <jvmarg value="-D&quot;file.encoding=UTF-8&quot;"/>
             <classpath>
+                <path refid="classpath"/>
                 <path location="${jar.dir}/${ant.project.name}.jar"/>
             </classpath>
         </java>
