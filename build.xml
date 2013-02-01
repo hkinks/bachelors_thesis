@@ -8,7 +8,7 @@
     <property name="jar.dir" value="${build.dir}/jar"/>
     <property name="config.dir" value="config"/>
     <property name="webapp.dir" value="webapp"/>
-    <property name="main-class" value="Launcher"/>
+    <property name="main-class" value="EwisLauncher"/>
 
     <target name="fetch-jars" depends="install-ivy">
         <ivy:retrieve pattern="lib/[artifact]-[revision].[ext]" symlink="true"/>
@@ -73,9 +73,9 @@
             <redirector outputproperty="pid">
                 <outputfilterchain>
                     <linecontains>
-                        <contains value="Launcher"/>
+                        <contains value="${main-class}"/>
                     </linecontains>
-                    <replacestring from=" Launcher"/>
+                    <replacestring from=" ${main-class}"/>
                 </outputfilterchain>
             </redirector>
         </exec>
