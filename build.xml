@@ -70,7 +70,6 @@
     <target name="kill">
         <!--Find PID-->
         <exec executable="jps">
-            <arg value="-l"/>
             <redirector outputproperty="pid">
                 <outputfilterchain>
                     <linecontains>
