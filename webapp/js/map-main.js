@@ -79,9 +79,7 @@ function onMapClick(e) {
 		contentType:"application/x-www-form-urlencoded; charset=utf-8",
         dataType:"json",
 		success: function(result) {
-			$.each(result, function(i, item){
-				popup.setContent(item.nimi)
-			})
+			popup.setContent(result[0].nimi);
 			map.openPopup(popup);
 		},
 		error: function(x,st,er) {
