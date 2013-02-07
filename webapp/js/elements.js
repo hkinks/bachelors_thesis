@@ -1,20 +1,25 @@
 /*design elements and panels*/
-$(document).ready(function(){
+$(function(){
+	/*map info draggable panel*/
+	$( "#info-form" ).draggable({ handle: ".handler", containment: "#map", scroll: false});
 
-    /*info panel animation*/
-    $(".button").toggle(function() {
-        $('#panel').stop().animate({top:'100px',height:"200px", opacity:0.9}, 250);
+	/*Pressed down style*/
+	$(".button").click(function(){
+		if($(this).hasClass("pressed_down")){
+			$(this).removeClass("pressed_down");
+		} else {
+			$(".button").removeClass("pressed_down");
+			$(this).addClass("pressed_down");
+		}
+
+	});
+
+    /*project info panel animation*/
+    $("#button_toggle_panel").toggle(function() {
+        $("#panel").stop().animate({top:"100px",height:"200px", opacity:0.9}, 250);
         },
     function(){ //when the #tab is next clicked
-        $('#panel').stop().animate({top:'-100px',height:0, opacity:0.0}, 250); //slide the #panel back to a width of 0
-    });
-
-    /*riverpanel*/
-    $("#riverDifButton").toggle(function() {
-        $('#riverDifPanel').stop().animate({right:'300px',width:"580px", opacity:0.9}, 250);
-        },
-    function(){ //when the #tab is next clicked
-        $('#riverDifPanel').stop().animate({right:'-550px',width:0, opacity:0.0}, 250); //slide the #panel back to a width of 0
+        $("#panel").stop().animate({top:"-100px",height:0, opacity:0.0}, 250); //slide the #panel back to a width of 0
     });
 
     /*treeview*/

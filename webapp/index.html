@@ -1,50 +1,68 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
 
-    <script type="text/javascript" src="js/treeview/jquery.treeview.js"></script>
-    <!--<script type="text/javascript" src="js/jquery.svg.js"></script>-->
-    <!--<script type="text/javascript" src="js/jquery.drawinglibrary.js"></script>-->
     <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.0.min.js"></script>
-    <!--<script type="text/javascript" src="js/jquery-ui-1.8.16.custom.min.js"></script>-->
-    <script type="text/javascript" src="http://openlayers.org/api/OpenLayers.js"></script>
-    <script type="text/javascript" src="js/treeview/lib/jquery.js"></script>
-    <script type="text/javascript" src="js/treeview/lib/jquery.cookie.js"></script>
-    <script type="text/javascript" src="js/treeview/jquery.treeview.js"></script>
+    <script type="text/javascript" src="http://code.jquery.com/ui/1.10.0/jquery-ui.js"></script>
+
+    <!--<script type="text/javascript" src="js/treeview/jquery.treeview.js"></script>-->
+    <!--<script type="text/javascript" src="js/treeview/lib/jquery.js"></script>-->
+    <!--<script type="text/javascript" src="js/treeview/lib/jquery.cookie.js"></script>-->
+    <!--<script type="text/javascript" src="js/treeview/jquery.treeview.js"></script>-->
     <script type="text/javascript" src="js/elements.js"></script>
 
+    <!--<link rel="stylesheet" type="text/css" href="http://code.jquery.com/ui/1.10.0/themes/base/jquery-ui.css"/>-->
     <link rel="stylesheet" type="text/css" href="css/style.css"/>
-    <link rel="stylesheet" type="text/css" href="js/treeview/jquery.treeview.css"/>
+    <!--<link rel="stylesheet" type="text/css" href="js/treeview/jquery.treeview.css"/>-->
     <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.4/leaflet.css" />
     <link rel="stylesheet" href="js/treeview/jquery.treeview.css" />
-    <link rel="stylesheet" href="screen.css" />
+    <!--<link rel="stylesheet" href="screen.css" />-->
 
     <title>Estonian Water Information System</title>
 </head>
-
 <body>
+
 <div id="header-bg">
 
 <div id="header-mid">
     <a id="logo" href="http://ewis.era.ee">
     </a>
 </div>
+
 <ul class="tabs">
-	<li><a href="" class="button">Projektist</a></li>
+    <li><button id="button_data_tool" class="button">Jõe andmed</button></li>
+    <li><button id="button_info_tool" class="button">Jõe nimi</button></li>
+    <li><button id="button_toggle_panel" class="button">Projektist</button></li>
 </ul>
 </div>
-<div id="map" ></div> 
+<div id="map"></div>
+<div id="info-form" >
+    <div class="handler">Info</div>
+    <div class="form-content">
+        <div class="form-label">kood</div>
+        <div class="form-input"><input id="code" type="text"></div>
+
+        <div class="form-label">nimi</div>
+        <div class="form-input"><input id="name" type="text"></div>
+
+        <div class="form-label">pikkus</div>
+        <div class="form-input"><input id="length" type="text"></div>
+        <div class="form-label">sügavus</div>
+        <div class="form-input"><input id="depth" type="text"></div>
+        <div class="form-label">laius</div>
+        <div class="form-input"><input id="width" type="text"></div>
+        <div class="form-label">käänulisus</div>
+        <div class="form-input"><input id="m_index" type="text"></div>
+        <button id="info_submit">OK</button>
+    </div>
+</div>
 <div id="panel">
 		Tallinna Tehnikaülikooli (TTÜ) ning Keskkonnateabe Keskuse (KTK) ühisel koostööl,
 		moodustati 2011 aastal kahest kogenud juhendajast, üks TTÜst ning teine KTKst ja viiest
 		esimese kursuse IT-tudengist töörühm ning eesmärgiks oli õpetada välja töörühm piisava
 		ettevalmistusega, et projekteerima ning arendama hakata ühtset Eesti pinnavete infosüsteemi.
 </div>
-<div id="riverDifPanel">
-<iframe src="apps/riverDemo.html" id="riverDifIframe">Brauser ei toeta iframe</iframe>
-</div>
-
 <div id="right-panel">
 	<ul id="red" class="treeview">
 	<li><span>Kihid</span>
@@ -54,14 +72,8 @@
 			<li><input id="cb_layer_jarved" type="checkbox" /><span>Järved</span></li>
 		</ul>
 	</li>
-	<li><span>Appletid</span>
-		<ul>
-			<li><a id="riverDifButton">Jõe segunenud ristlõike kaugus</a></li>
-		</ul>
-
 	</ul>
 </div>
-
 
 
 
@@ -69,6 +81,6 @@
 <script src="http://cdn.leafletjs.com/leaflet-0.4/leaflet.js"></script>
 <script type="text/javascript" src="http://tile.cloudmade.com/wml/latest/web-maps-lite.js"></script>
 <script type="text/javascript" src="js/map-main.js"></script>
-   
+
 </body>
 </html>
