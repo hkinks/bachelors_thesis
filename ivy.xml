@@ -10,7 +10,7 @@
   </configurations>
 
   <dependencies defaultconf="default->default">
-      <dependency org="com.google.code.gson" name="gson" rev="2.2.2" />
+      <dependency org="org.json" name="org.json" rev="chargebee-1.0" />
       <dependency org="postgresql" name="postgresql" rev="9.1-901-1.jdbc4" />
 
       <dependency org="org.eclipse.jetty" name="jetty-server" rev="8.0+"/>
