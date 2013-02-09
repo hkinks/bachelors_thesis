@@ -1,7 +1,10 @@
 var map, popup;
 
-var layermap = {"#cb_layer_jarved":"ewis:KR_jarv_marts2011",
-				"#cb_layer_joed":"KR_vooluvesi_aprill2011"};
+var heitvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+    layers: 'ewis:heitvesi',
+    format: 'image/png',
+    transparent: true
+});
 
 var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
     layers: 'ewis:KR_jarv_marts2011',
@@ -10,7 +13,7 @@ var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
 });
 
 var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:KR_vooluvesi_aprill2011',
+    layers: 'ewis:vooluvesi',
     format: 'image/png',
     transparent: true
 });
@@ -29,22 +32,22 @@ var baseLayers = {
 };
 
 var overlays = {
+    "Heitvesi": heitvesi,
     "Jõed": vooluvesi,
     "Järved": jarv
 };
-
-var layers = [vooluvesi];
 
 
 map = new L.Map('map', {
     center: new L.LatLng(58.5, 25),
     zoom: 8,
     maxZoom: 15,
-    layers: [mapquest, vooluvesi],
+    layers: [mapquest, vooluvesi, heitvesi],
     zoomControl: true
 });
 
-L.control.layers(baseLayers, overlays).addTo(map);
+
+L.control.layers(baseLayers, overlays, {collapsed: false}).addTo(map);
 map.addEventListener('click', onMapClick);
 
 popup = new L.Popup({
@@ -59,31 +62,32 @@ function onMapClick(e) {
 	var x = map.layerPointToContainerPoint(e.layerPoint).x;
 	var y = map.layerPointToContainerPoint(e.layerPoint).y;
 
-
-	var layername = "";
-	for (var key in layermap) {
-		if(layername.length>0){ layername += ",";}
-		if($(key).is(':checked')){
-			layername += layermap[key];
-		}
-	}
+/*kihi parameetri moodustamine*/
+//	var layername = "";
+//	for (var key in overlays) {
+//		for(var i=0; i<map.options.layers.length; i++){
+//			var layer = map.options.layers[i].options.layers;
+//			if(overlays[key].options.layers == layer){
+//				if(layername.length>0)layername+=",";
+//				layername+=overlays[key].options.layers;
+//			}
+//		}
+//	}
 
 	popup.setLatLng(e.latlng);
 
 	/*Check which tool is enabled*/
-	var toolList = ["button_info_tool", "button_data_tool"];
+	var toolList = ["bt_data_tool"];
 	for (var i=0; i < toolList.length; i++){
 		tool = toolList[i];
 		var classList = document.getElementById(tool).className.split(/\s+/);
 		for (var j = 0; j < classList.length; j++) {
-			if (classList[j] != "pressed_down") continue;
+			if (classList[j] != "selected") continue;
 		    switch(tool){
-		    	case "button_data_tool":
+		    	case "bt_data_tool":
+		    		var layername = "ewis:vooluvesi";
 		    		getRiverData(latlngStr, bbox, width, height, x, y, layername);
 		    	break;
-		    	case "button_info_tool":
-					getFeatureInfo(latlngStr, bbox, width, height, x, y, layername);
-				break;
 		    }
 		}
 	}
@@ -134,35 +138,3 @@ function getFeatureInfo(latlngStr, bbox, width, height, x, y, layername){
 		}
 	});
 }
-
-$("#cb_layer_joed").change(function(){
-    if($(this).is(':checked')){
-        map.addLayer(vooluvesi);
-    } else {
-        map.removeLayer(vooluvesi);
-    }
-});
-
-$("#cb_layer_jarved").change(function(){
-    if($(this).is(':checked')){
-        map.addLayer(jarv);
-    } else {
-        map.removeLayer(jarv);
-    }
-});
-
-$("#cb_layer_cloud").change(function(){
-    if($(this).is(':checked')){
-        map.addLayer(cloudmade, true);
-    } else {
-        map.removeLayer(cloudmade);
-    }
-});
-
-$("#cb_layer_mapquest").change(function(){
-    if($(this).is(':checked')){
-        map.addLayer(mapquest, true);
-    } else {
-        map.removeLayer(mapquest);
-    }
-});

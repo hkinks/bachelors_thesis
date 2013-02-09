@@ -38,8 +38,8 @@ public class River {
         return name;
     }
 
-    public float getWidth() {
-        return area/length;
+    public double getWidth() {
+        return Math.round((area / length) * 100.0) / 100.0;
     }
 
     public float getLength() {

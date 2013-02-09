@@ -31,7 +31,7 @@ public class RiverMeander {
         }
 
         for (River river : riverList) {
-            float ddistance = new RiverDDModel().calculateDD(river, true);
+            double ddistance = new RiverDDModel().calculateOnRiver(river, true);
             System.out.println( river.toString() );
             System.out.format( "DDISTANCE: %f \n", ddistance);
         }

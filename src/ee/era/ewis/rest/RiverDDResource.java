@@ -1,6 +1,7 @@
 package ee.era.ewis.rest;
 
 import ee.era.ewis.model.River;
+import ee.era.ewis.model.RiverDDModel;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
@@ -19,12 +20,13 @@ import java.sql.SQLException;
 public class RiverDDResource {
     @GET
     @Path("layername={layername}/bbox={bbox}/height={height}/width={width}/x={x}/y={y}")
-    public String getDistance( @PathParam("layername") String layername,
-                                @PathParam("bbox") String bbox,
-                                @PathParam("height") int height,
-                                @PathParam("width") int width,
-                                @PathParam("x") int x,
-                                @PathParam("y") int y) throws IOException, JSONException {
+    public String getData(@PathParam("layername") String layername,
+                          @PathParam("bbox") String bbox,
+                          @PathParam("height") int height,
+                          @PathParam("width") int width,
+                          @PathParam("x") int x,
+                          @PathParam("y") int y) throws IOException, JSONException {
+        /*geoserveri wms-i urli moodustamine saadud parameetritest*/
         URL url = new URL("http://ewis.servebeer.com/geoserver/ewis/wms?service=WMS"+
                 "&version=1.1.0" +
                 "&request=GetFeatureInfo" +
@@ -40,14 +42,15 @@ public class RiverDDResource {
                 "&x=" + x +
                 "&y=" + y);
 
+        /*urli p2ring ja jsoni lugemine*/
         URLReader urlReader = new URLReader(url);
         JSONObject jsonObject = urlReader.getJSONOuptut();
-
+        /*kui ei 6nnestu lugeda ja jsoni objekti ei tagastata*/
         if (jsonObject == null) return null;
 
         River river = new River();
         river.setName((String) jsonObject.get("nimi"));
-        String idString = jsonObject.get("kkr_kood").toString().substring(3);
+        String idString = jsonObject.get("kr_kood").toString().substring(3);
         river.setId(Long.valueOf(idString));
 
         PSQLConnection connection = new PSQLConnection();
@@ -65,9 +68,8 @@ public class RiverDDResource {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        String output;
 
-        output = new JSONStringer()
+        return new JSONStringer()
                 .object()
                     .key("code")
                     .value(river.getId())
@@ -81,7 +83,23 @@ public class RiverDDResource {
                     .value(river.getWidth())
                 .endObject()
                 .toString();
+    }
 
-        return output;
+    @GET
+    @Path("calculate/inflow={inflow}/mi={mi}/width={width}/depth={depth}")
+    public String getDistance(@PathParam("inflow") boolean inflow,
+                              @PathParam("mi") int meanderIndex,
+                              @PathParam("width") double width,
+                              @PathParam("depth") float depth) throws JSONException {
+        System.out.println(inflow);
+        System.out.println(meanderIndex);
+        System.out.println(width);
+        System.out.println(depth);
+        return new JSONStringer()
+                .object()
+                    .key("distance")
+                    .value(new RiverDDModel().getDistance(inflow, meanderIndex, width, depth))
+                .endObject()
+                .toString();
     }
 }

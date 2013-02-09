@@ -26,7 +26,7 @@ public class URLReader {
             for (String line; (line = reader.readLine()) != null;) {
                 builder.append(line).append("\n");
             }
-            return builder.toString();
+            return builder.toString().toLowerCase();
 
         } catch (IOException e) {
             e.printStackTrace();

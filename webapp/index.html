@@ -6,55 +6,54 @@
     <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.0.min.js"></script>
     <script type="text/javascript" src="http://code.jquery.com/ui/1.10.0/jquery-ui.js"></script>
 
-    <!--<script type="text/javascript" src="js/treeview/jquery.treeview.js"></script>-->
-    <!--<script type="text/javascript" src="js/treeview/lib/jquery.js"></script>-->
-    <!--<script type="text/javascript" src="js/treeview/lib/jquery.cookie.js"></script>-->
-    <!--<script type="text/javascript" src="js/treeview/jquery.treeview.js"></script>-->
-    <script type="text/javascript" src="js/elements.js"></script>
-
-    <!--<link rel="stylesheet" type="text/css" href="http://code.jquery.com/ui/1.10.0/themes/base/jquery-ui.css"/>-->
-    <link rel="stylesheet" type="text/css" href="css/style.css"/>
-    <!--<link rel="stylesheet" type="text/css" href="js/treeview/jquery.treeview.css"/>-->
+    <link rel="stylesheet" type="text/css" href="http://code.jquery.com/ui/1.10.0/themes/base/jquery-ui.css"/>
+    <link rel="stylesheet" type="text/css" href="css/style.css?version=1"/>
     <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.4/leaflet.css" />
-    <link rel="stylesheet" href="js/treeview/jquery.treeview.css" />
-    <!--<link rel="stylesheet" href="screen.css" />-->
+
+    <script type="text/javascript" src="js/elements.js"></script>
 
     <title>Estonian Water Information System</title>
 </head>
 <body>
-
-<div id="header-bg">
-
-<div id="header-mid">
-    <a id="logo" href="http://ewis.era.ee">
-    </a>
+<div id="header">
+    <div id="header-mid">
+        <a id="logo" href="http://ewis.era.ee">
+        </a>
+    </div>
+    <ul class="tabs">
+        <li><button id="bt_module_map" class="module-button selected">Kaart</button></li>
+        <li><button id="bt_module_1" class="module-button">Jõeproov</button></li>
+    </ul>
 </div>
-
-<ul class="tabs">
-    <li><button id="button_data_tool" class="button">Jõe andmed</button></li>
-    <li><button id="button_info_tool" class="button">Jõe nimi</button></li>
-    <li><button id="button_toggle_panel" class="button">Projektist</button></li>
-</ul>
-</div>
-<div id="map"></div>
-<div id="info-form" >
-    <div class="handler">Info</div>
-    <div class="form-content">
-        <div class="form-label">kood</div>
-        <div class="form-input"><input id="code" type="text"></div>
-
-        <div class="form-label">nimi</div>
-        <div class="form-input"><input id="name" type="text"></div>
-
-        <div class="form-label">pikkus</div>
-        <div class="form-input"><input id="length" type="text"></div>
-        <div class="form-label">sügavus</div>
-        <div class="form-input"><input id="depth" type="text"></div>
-        <div class="form-label">laius</div>
-        <div class="form-input"><input id="width" type="text"></div>
-        <div class="form-label">käänulisus</div>
-        <div class="form-input"><input id="m_index" type="text"></div>
-        <button id="info_submit">OK</button>
+<div id="desktop">
+    <div id="window-map">
+        <div class="handler">Kaardiaken</div>
+        <div id="map">
+        </div>
+    </div>
+    <div id="window-riverdd" >
+        <div class="handler">Jõe segunenud ristlõike kaugus</div>
+        <div class="form">
+            <label>Kood</label>
+            <input type="text" id="code">
+            <label>Nimi</label>
+            <input type="text" id="name">
+            <label>Käänulisus</label>
+            <input type="text" id="m_index">
+            <label>Laius</label>
+            <input type="text" id="width">
+            <label>Sügavus</label>
+            <input type="text" id="depth">
+            <label>Sissevool</label>
+            <span>Keskelt</span> <input type="radio" name="inflow" value="true">
+            <span>Äärest</span> <input type="radio" name="inflow" value="false" checked>
+            <label>Kaugus:</label>
+            <div id="riverdd-result"></div>
+            <div id="form-buttons">
+                <button id="bt_data_tool">Kaardilt</button>
+                <button id="bt_submit">OK</button>
+            </div>
+        </div>
     </div>
 </div>
 <div id="panel">
@@ -63,20 +62,6 @@
 		esimese kursuse IT-tudengist töörühm ning eesmärgiks oli õpetada välja töörühm piisava
 		ettevalmistusega, et projekteerima ning arendama hakata ühtset Eesti pinnavete infosüsteemi.
 </div>
-<div id="right-panel">
-	<ul id="red" class="treeview">
-	<li><span>Kihid</span>
-		<ul>
-
-			<li><input id="cb_layer_joed" type="checkbox" checked /><span>Jõed</span></li>
-			<li><input id="cb_layer_jarved" type="checkbox" /><span>Järved</span></li>
-		</ul>
-	</li>
-	</ul>
-</div>
-
-
-
 
 <script src="http://cdn.leafletjs.com/leaflet-0.4/leaflet.js"></script>
 <script type="text/javascript" src="http://tile.cloudmade.com/wml/latest/web-maps-lite.js"></script>

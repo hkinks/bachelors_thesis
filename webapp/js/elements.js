@@ -1,36 +1,49 @@
 /*design elements and panels*/
 $(function(){
-	/*map info draggable panel*/
-	$( "#info-form" ).draggable({ handle: ".handler", containment: "#map", scroll: false});
+	/*alguses peidetavad aknad*/
+	$("#window-riverdd").hide();
 
-	/*Pressed down style*/
-	$(".button").click(function(){
-		if($(this).hasClass("pressed_down")){
-			$(this).removeClass("pressed_down");
-		} else {
-			$(".button").removeClass("pressed_down");
-			$(this).addClass("pressed_down");
-		}
+	/*Lohistatavad aknad*/
+	$( "#window-riverdd" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
 
+	$( "#window-map" ).draggable({snap: true, handle: ".handler", containment: "#desktop", scroll: false})
+	.resizable({alsoResize: "#map"});
+	$( "#map" ).resizable();
+
+	/*Nupu alla vajutades stiili muutmine*/
+	$(".module-button").click(function(){
+		$(this).toggleClass("selected");
 	});
 
-    /*project info panel animation*/
-    $("#button_toggle_panel").toggle(function() {
-        $("#panel").stop().animate({top:"100px",height:"200px", opacity:0.9}, 250);
-        },
-    function(){ //when the #tab is next clicked
-        $("#panel").stop().animate({top:"-100px",height:0, opacity:0.0}, 250); //slide the #panel back to a width of 0
+	/*Moodulite nupud*/
+    $("#bt_module_map").click(function(){
+    	$("#window-map").toggle();
+    });
+    $("#bt_module_1").click(function(){
+    	$("#window-riverdd").toggle();
     });
 
-    /*treeview*/
-    $("#red").treeview({
-        animated: "fast",
-        collapsed: true,
-        unique: false,
-        persist: "cookie",
-        toggle: function() {
-            window.console && console.log("%o was toggled", this);
-        }
-    });
+	/*J6eproovi mooduli nupud*/
+	$("#bt_data_tool").click(function(){
+		$(this).toggleClass("selected");
+		if($("#map").css( 'cursor')=='crosshair')$("#map").css( 'cursor', 'default' );
+		else $("#map").css( 'cursor', 'crosshair' );
+	});
+
+	$("#bt_submit").click(function(){
+		var resturl = "rest/riverdd/calculate/inflow="+$("#window-riverdd input:checked").val()+
+					"/mi="+$("#m_index").val()+
+					"/width="+$("#width").val()+
+					"/depth="+$("#depth").val();
+		$.ajax({
+			type: "GET",
+			url: resturl,
+			contentType:"application/json; charset=utf-8",
+			dataType:"json",
+			success: function(result) {
+				$("#riverdd-result").text(result.distance + " m")
+			}
+		});
+	});
 
 });
