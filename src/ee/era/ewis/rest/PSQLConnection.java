@@ -1,14 +1,11 @@
 package ee.era.ewis.rest;
 
-import org.apache.log4j.Logger;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
 public class PSQLConnection {
-    Logger logger = Logger.getLogger("ewis.era.era.rest");
     final static String HOST = "ewis.era.ee:5432";
     final static String DB = "ewis";
     final static String USER = "ewis";
@@ -21,7 +18,6 @@ public class PSQLConnection {
         try{
             Class.forName("org.postgresql.Driver").newInstance();
             con = DriverManager.getConnection("jdbc:postgresql://" + HOST + "/" + DB, USER, PW); //andmebaas, kasutaja, parool
-            logger.info("Connected successfully to " + HOST);
         }catch(Exception e){
             e.printStackTrace();
         }

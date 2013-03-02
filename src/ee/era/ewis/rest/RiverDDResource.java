@@ -91,10 +91,7 @@ public class RiverDDResource {
                               @PathParam("mi") int meanderIndex,
                               @PathParam("width") double width,
                               @PathParam("depth") float depth) throws JSONException {
-        System.out.println(inflow);
-        System.out.println(meanderIndex);
-        System.out.println(width);
-        System.out.println(depth);
+
         return new JSONStringer()
                 .object()
                     .key("distance")
