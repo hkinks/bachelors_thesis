@@ -19,7 +19,12 @@ import java.sql.SQLException;
 @Produces("application/json")
 public class RiverDDResource {
     @GET
-    @Path("layername={layername}/bbox={bbox}/height={height}/width={width}/x={x}/y={y}")
+    @Path("layername={layername}" +
+            "/bbox={bbox}" +
+            "/height={height}" +
+            "/width={width}" +
+            "/x={x}" +
+            "/y={y}")
     public String getData(@PathParam("layername") String layername,
                           @PathParam("bbox") String bbox,
                           @PathParam("height") int height,
@@ -86,7 +91,11 @@ public class RiverDDResource {
     }
 
     @GET
-    @Path("calculate/inflow={inflow}/mi={mi}/width={width}/depth={depth}")
+    @Path("calculate" +
+            "/inflow={inflow}" +
+            "/mi={mi}" +
+            "/width={width}" +
+            "/depth={depth}")
     public String getDistance(@PathParam("inflow") boolean inflow,
                               @PathParam("mi") int meanderIndex,
                               @PathParam("width") double width,

@@ -5,6 +5,7 @@
 
     <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.0.min.js"></script>
     <script type="text/javascript" src="http://code.jquery.com/ui/1.10.0/jquery-ui.js"></script>
+    <script src="http://javascript.www.rgraph.net/libraries/combined.html/RGraph.common.core.js/RGraph.common.dynamic.js/RGraph.common.effects.js/RGraph.common.tooltips.js/RGraph.common.key.js/RGraph.bar.js" ></script>
 
     <link rel="stylesheet" type="text/css" href="http://code.jquery.com/ui/1.10.0/themes/base/jquery-ui.css"/>
     <link rel="stylesheet" type="text/css" href="css/style.css?version=1"/>
@@ -23,15 +24,16 @@
     <ul class="tabs">
         <li><button id="bt_module_map" class="module-button selected">Kaart</button></li>
         <li><button id="bt_module_1" class="module-button">Jõeproov</button></li>
+        <li><button id="bt_module_2" class="module-button">Wennerblom</button></li>
     </ul>
 </div>
 <div id="desktop">
-    <div id="window-map">
+    <div id="window-map" class="window">
         <div class="handler">Kaardiaken</div>
         <div id="map">
         </div>
     </div>
-    <div id="window-riverdd" >
+    <div id="window-riverdd" class="window">
         <div class="handler">Jõe segunenud ristlõike kaugus</div>
         <div class="form">
             <label>Kood</label>
@@ -49,18 +51,237 @@
             <span>Äärest</span> <input type="radio" name="inflow" value="false" checked>
             <label>Kaugus:</label>
             <div id="riverdd-result"></div>
-            <div id="form-buttons">
+            <div class="form-buttons">
                 <button id="bt_data_tool">Kaardilt</button>
-                <button id="bt_submit">OK</button>
+                <button id="bt_submit">Arvuta</button>
             </div>
         </div>
     </div>
-</div>
-<div id="panel">
-		Tallinna Tehnikaülikooli (TTÜ) ning Keskkonnateabe Keskuse (KTK) ühisel koostööl,
-		moodustati 2011 aastal kahest kogenud juhendajast, üks TTÜst ning teine KTKst ja viiest
-		esimese kursuse IT-tudengist töörühm ning eesmärgiks oli õpetada välja töörühm piisava
-		ettevalmistusega, et projekteerima ning arendama hakata ühtset Eesti pinnavete infosüsteemi.
+    <div id="window-wennerblom" class="window">
+        <div class="handler">Wennerblom</div>
+        <div class="form">
+            <div class="form-buttons">
+                <button id="bt_wb_calc">Arvuta</button>
+            </div>
+            <div id="table">
+                <table>
+                    <tr>
+                        <td>Nimi</td>
+                        <td><input type="text"    id="B2" > </td>
+                    </tr>
+                    <tr>
+                        <td>Aastad</td>
+                        <td><input type="text" id="B3" > </td>
+                    </tr>
+                    <tr>
+                        <td>Pindala</td>
+                        <td><input type="text" id="B4" > </td>
+                    </tr>
+                    <tr>
+                        <td>Äravool, aastakeskmine väärtus (m3/s)</td>
+                        <td><input type="text" id="B5" > </td>
+                    </tr>
+                    <tr>
+                        <td>Äravool (mm/a)</td>
+                        <td><input type="text" id="B6" > </td>
+                    </tr>
+                    <tr>
+                        <td>Metsamaa pindala (km2)</td>
+                        <td><input type="text" id="B7" > </td>
+                    </tr>
+                    <tr>
+                        <td>Viljakaid metsamuldi kl. I (%)</td>
+                        <td><input type="text" id="B8" > </td>
+                    </tr>
+                    <tr>
+                        <td>Viljakaid metsamuldi kl. II (%)</td>
+                        <td><input type="text" id="B9" > </td>
+                    </tr>
+                    <tr>
+                        <td>Lõppraiet aastas (%)</td>
+                        <td><input type="text" id="B10"> </td>
+                    </tr>
+                    <tr>
+                        <td>Kuivendatud metsa aastas (% metsaalast)</td>
+                        <td><input type="text" id="B11"> </td>
+                    </tr>
+                    <tr>
+                        <td>Väetatud metsa aastas (% metsaalast)</td>
+                        <td><input type="text" id="B12"> </td>
+                    </tr>
+                    <tr>
+                        <td>Soid / märgalasid (km2)</td>
+                        <td><input type="text" id="B13"> </td>
+                    </tr>
+                    <tr>
+                        <td>Järvi (km2)</td>
+                        <td><input type="text" id="B14"> </td>
+                    </tr>
+                    <tr>
+                        <td>Põllu- ja karjamaid (km2)</td>
+                        <td><input type="text" id="B15"> </td>
+                    </tr>
+                    <tr>
+                        <td>Muid alasid (km2)</td>
+                        <td><input type="text" id="B16"> </td>
+                    </tr>
+                    <tr>
+                        <td>Talikultuuride all (% põllu- ja    karjamaast)</td>
+                        <td><input type="text" id="B17"> </td>
+                    </tr>
+                    <tr>
+                        <td>N-ärakande vähenemine tänu    "rohelisele maale"(%)</td>
+                        <td><input type="text" id="B18"> </td>
+                    </tr>
+                    <tr>
+                        <td>Loomühikud (lü)</td>
+                        <td><input type="text" id="B34"> </td>
+                    </tr>
+                    <tr>
+                        <td>Piimalehmi (arv)</td>
+                        <td><input type="text" id="B35"> </td>
+                    </tr>
+                    <tr>
+                        <td>Fosforivabu pesuaineid kasutavaid    meiereisid (%)</td>
+                        <td><input type="text" id="B36"> </td>
+                    </tr>
+                    <tr>
+                        <td>Lüpsikojareovesi, ainult septik (%)</td>
+                        <td><input type="text" id="B37"> </td>
+                    </tr>
+                    <tr>
+                        <td>Lüpsikojareovesi, septik + immutamine (%)</td>
+                        <td><input type="text" id="B38"> </td>
+                    </tr>
+                    <tr>
+                        <td>Lüpsikojareovesi lägahoidlasse (%)</td>
+                        <td><input type="text" id="B39"> </td>
+                    </tr>
+                    <tr>
+                        <td>Lekkivaid sõnnikuhoidlad (%)</td>
+                        <td><input type="text" id="B41"> </td>
+                    </tr>
+                    <tr>
+                        <td>Omapuhasteid (ie),</td>
+                        <td><input type="text" id="B42"> </td>
+                    </tr>
+                    <tr>
+                        <td>- neist kuivkäimlaid (%)</td>
+                        <td><input type="text" id="B43"> </td>
+                    </tr>
+                    <tr>
+                        <td>- neist ainult septik (%)</td>
+                        <td><input type="text" id="B44"> </td>
+                    </tr>
+                    <tr>
+                        <td>N kogukoormus reoveepuhastitest (tonni N    / a)</td>
+                        <td><input type="text" id="B47"> </td>
+                    </tr>
+                    <tr>
+                        <td>P kogukoormus reoveepuhastitest (kg P /    a)</td>
+                        <td><input type="text" id="B48"> </td>
+                    </tr>
+                    <tr>
+                        <td>RP (nr.2) üle 2000 ie (tonni N / a)</td>
+                        <td><input type="text" id="B49"> </td>
+                    </tr>
+                    <tr>
+                        <td>RP (nr.2) üle 2000 ie (kg P / a)</td>
+                        <td><input type="text" id="B50"> </td>
+                    </tr>
+                    <tr>
+                        <td>RP (nr.3) üle 2000 ie (tonni N / a)</td>
+                        <td><input type="text" id="B51"> </td>
+                    </tr>
+                    <tr>
+                        <td>RP (nr.3) üle 2000 ie (kg P / a)</td>
+                        <td><input type="text" id="B52"> </td>
+                    </tr>
+                    <tr>
+                        <td>RP (nr.4) üle 2000 ie (tonni N / a)</td>
+                        <td><input type="text" id="B53"> </td>
+                    </tr>
+                    <tr>
+                        <td>RP (nr.4) üle 2000 ie (kg P / a)</td>
+                        <td><input type="text" id="B54"> </td>
+                    </tr>
+                    <tr>
+                        <td>Muud RP-d (200-2000 ie)</td>
+                        <td><input type="text" id="B55"> </td>
+                    </tr>
+                    <tr>
+                        <td>Puhastiga ühendatud (ie)</td>
+                        <td><input type="text" id="B56"> </td>
+                    </tr>
+                    <tr>
+                        <td>Fosfori vähenemine (%)</td>
+                        <td><input type="text" id="B57"> </td>
+                    </tr>
+                    <tr>
+                        <td>Lämmastiku vähenemine (%)</td>
+                        <td><input type="text" id="B58"> </td>
+                    </tr>
+                    <tr>
+                        <td>Otsevoolu- ja sademevesi</td>
+                        <td><input type="text" id="B59"> </td>
+                    </tr>
+                    <tr>
+                        <td>Osa RP-i P-heitest (%)</td>
+                        <td><input type="text" id="B60"> </td>
+                    </tr>
+                    <tr>
+                        <td>Osa RP-i N-heitest (%)</td>
+                        <td><input type="text" id="B61"> </td>
+                    </tr>
+                    <tr>
+                        <td>Tööstuse fosforiheide (kg/a)</td>
+                        <td><input type="text" id="B62"> </td>
+                    </tr>
+                    <tr>
+                        <td>Tööstuse lämmastikuheide (kg/a)</td>
+                        <td><input type="text" id="B63"> </td>
+                    </tr>
+                    <tr>
+                        <td>Kalakasvatuse fosforiheide (kg/a)</td>
+                        <td><input type="text" id="B64"> </td>
+                    </tr>
+                    <tr>
+                        <td>Kalakasvatustoodang (t/a)</td>
+                        <td><input type="text" id="B65"> </td>
+                    </tr>
+                    <tr>
+                        <td>Lämmastiku sadenemine järvede pinnale    (kg/(km2a))</td>
+                        <td><input type="text" id="B66"> </td>
+                    </tr>
+                    <tr>
+                        <td>Mõõdetud KHT mg/l</td>
+                        <td><input type="text" id="B68"> </td>
+                    </tr>
+                    <tr>
+                        <td>Absorptsioonitegur 420/5</td>
+                        <td><input type="text" id="B69"> </td>
+                    </tr>
+                    <tr>
+                        <td>pH</td>
+                        <td><input type="text" id="B70"> </td>
+                    </tr>
+                    <tr>
+                        <td>Mõõdetud Püld µg/l</td>
+                        <td><input type="text" id="B71"> </td>
+                    </tr>
+                    <tr>
+                        <td>Mõõdetud Nüld µg/l</td>
+                        <td><input type="text" id="B72"> </td>
+                    </tr>
+                    <tr>
+                        <td>Lüpsilehmad</td>
+                        <td><input type="text" id="B40"> </td>
+                    </tr>
+                </table>
+
+            </div>
+        </div>
+    </div>
 </div>
 
 <script src="http://cdn.leafletjs.com/leaflet-0.4/leaflet.js"></script>

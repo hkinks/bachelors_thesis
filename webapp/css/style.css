@@ -44,16 +44,20 @@ body {
 	height: 70px;
 	width: 797px;
 	float: left;
-	z-index: 98;
+	z-index: 4;
 }
 
 .tabs {
-	position: relative;
+	position: absolute;
 	top: 40px;
 	float: right;
 	margin: 0;
+	padding-left: 175px;
 	list-style: none;
 	right: 20%;
+	z-index: 5;
+	height: 30px;
+	overflow: hidden;
 }
 
 .tabs li {
@@ -104,7 +108,15 @@ body {
 }
 
 /*------windows-------*/
+.window {
+	position: absolute;
+	top:70px;
+	z-index: 1;
+	border: 1px solid #0969aa;
+	background: #fff;
+}
 .handler {
+	height:15px;
 	cursor: move;
 	color: #eee;
 	padding: 0;
@@ -152,9 +164,10 @@ body {
 	border: 1px solid #0969aa;
 }
 
-.form {
-	padding: 15px;
+#window-riverdd .form {
 	height: 100%;
+	padding: 15px;
+	overflow: auto;
 }
 
 .form label {
@@ -199,7 +212,7 @@ body {
 		0px 1px 1px rgba(10,10,10,1);
 }
 
-.form .selected {
+.form .selected, .form button:active{
 	color: #EFF7FD;
 	border: 1px solid #075284;
 	border-bottom: 0;
@@ -216,8 +229,8 @@ body {
 		to(#259eea));
 }
 
-#form-buttons {
-	margin-top: 20px;
+.form-buttons {
+	margin-top: 15px;
 	clear: both;
 	float: left;
 }
@@ -231,6 +244,55 @@ body {
 	top: 5px;
 	width: 100px;
 	float: right;
+}
+
+/*------window-wennerblom------*/
+#window-wennerblom {
+	top: 90px;
+	height: 400px;
+	width: 400px;
+	padding-bottom: 15px;
+}
+
+#window-wennerblom .form {
+	top: 15px;
+	height: 370px;
+	padding-left: 15px;
+	padding-right: 15px;
+	padding-bottom: 15px;
+	overflow: auto;
+}
+
+#window-wennerblom table {
+	border-collapse:collapse;
+}
+
+#window-wennerblom td {
+	border: 1px solid #aaa;
+	padding: 2px;
+	vertical-align:top;
+}
+
+#window-wennerblom .form-buttons {
+	margin-bottom: 15px;
+}
+
+.tabControl {
+	width:415px;
+}
+
+.tabHolder {
+	cursor: pointer;
+	width:100%;
+}
+
+.tabPanel {
+	top:20px;
+	left:0px;
+	width:100%;
+	height:220px;
+	background-color:#cad7e3;
+	border:1px solid #3c597b;
 }
 
 /*------other-------*/

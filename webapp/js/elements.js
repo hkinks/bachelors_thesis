@@ -2,9 +2,12 @@
 $(function(){
 	/*alguses peidetavad aknad*/
 	$("#window-riverdd").hide();
+	$("#window-wennerblom").hide();
 
 	/*Lohistatavad aknad*/
 	$( "#window-riverdd" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+	$( "#window-wennerblom" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false})
+	.resizable({alsoResize: "#window-wennerblom .form"});
 
 	$( "#window-map" ).draggable({snap: true, handle: ".handler", containment: "#desktop", scroll: false})
 	.resizable({alsoResize: "#map"});
@@ -23,7 +26,11 @@ $(function(){
     	$("#window-riverdd").toggle();
     });
 
-	/*J6eproovi mooduli nupud*/
+    $("#bt_module_2").click(function(){
+    	$("#window-wennerblom").toggle();
+    });
+
+	/*------J6eproovi moodul------*/
 	$("#bt_data_tool").click(function(){
 		$(this).toggleClass("selected");
 		if($("#map").css( 'cursor')=='crosshair')$("#map").css( 'cursor', 'default' );
@@ -44,6 +51,11 @@ $(function(){
 				$("#riverdd-result").text(result.distance + " m")
 			}
 		});
+	});
+
+	/*Wennerblomi moodul*/
+	$("#bt_wb_calc").click(function(){
+         $("#desktop").append()
 	});
 
 });
