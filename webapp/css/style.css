@@ -39,7 +39,7 @@ body {
 }
 
 #header-mid {
-	background: url('../img/header.png') no-repeat;	
+	background: url('../img/header.png') no-repeat;
 	margin-left: 10px;
 	height: 70px;
 	width: 797px;
@@ -130,7 +130,10 @@ body {
 		linear, left top, left bottom,
 		from(#259eea),
 		to(#0969aa));
-	z-index: 4;
+}
+
+.front {
+	z-index: 2;
 }
 
 /*------window-map------*/
@@ -139,7 +142,7 @@ body {
     top:70px;
 	height: 90%;
 	width: 99%;
-	z-index: 1;
+	z-index: 0;
     border: 1px solid #0969aa;
     min-height: 300px;
     min-width: 300px;
@@ -160,33 +163,15 @@ body {
 	background: #fff;
 	width: 200px;
     height: 260px;
-	z-index: 2;
 	border: 1px solid #0969aa;
 }
 
-#window-riverdd .form {
-	height: 100%;
-	padding: 15px;
-	overflow: auto;
+#window-riverdd table{
+	margin:15px;
 }
 
-.form label {
-	clear: both;
-	float: left;
-	margin-top: 5px;
-}
 
-.form span {
-	margin-left: 20px;
-	clear: both;
-	float: left;
-}
-
-.form input {
-	float: right;
-}
-
-.form button {
+.window button {
 	margin-left: 20px;
 	cursor: pointer;
 	text-decoration: none;
@@ -212,7 +197,7 @@ body {
 		0px 1px 1px rgba(10,10,10,1);
 }
 
-.form .selected, .form button:active{
+.window .selected, .window button:active{
 	color: #EFF7FD;
 	border: 1px solid #075284;
 	border-bottom: 0;
@@ -231,8 +216,6 @@ body {
 
 .form-buttons {
 	margin-top: 15px;
-	clear: both;
-	float: left;
 }
 
 #window-riverdd input {
@@ -240,27 +223,29 @@ body {
 }
 
 #riverdd-result {
-	position: relative;
-	top: 5px;
-	width: 100px;
-	float: right;
+	font-weight:900;
 }
 
 /*------window-wennerblom------*/
 #window-wennerblom {
+	font-size: 0.9em;
 	top: 90px;
 	height: 400px;
-	width: 400px;
+	width: 500px;
 	padding-bottom: 15px;
 }
 
 #window-wennerblom .form {
 	top: 15px;
-	height: 370px;
+
 	padding-left: 15px;
 	padding-right: 15px;
 	padding-bottom: 15px;
+}
+
+#window-wennerblom #wb-table {
 	overflow: auto;
+	height: 330px;
 }
 
 #window-wennerblom table {
@@ -275,6 +260,10 @@ body {
 
 #window-wennerblom .form-buttons {
 	margin-bottom: 15px;
+}
+
+#window-wennerblom input{
+	border:none;
 }
 
 .tabControl {
@@ -295,7 +284,30 @@ body {
 	border:1px solid #3c597b;
 }
 
+.wb-results {
+	width:500px;
+	height:400px;
+}
+
+.graph {
+	width: 460px;
+	height: 300px;
+}
+
 /*------other-------*/
 .leaflet-popup-content {
 	overflow-x: hidden;
+}
+
+.ui-widget-header {
+	border: none;
+	background: none;
+}
+
+.ui-widget {
+	font-size: 0.9em;
+}
+
+.ui-corner-all {
+	border: none;
 }

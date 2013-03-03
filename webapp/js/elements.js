@@ -1,16 +1,18 @@
 /*design elements and panels*/
 $(function(){
+
 	/*alguses peidetavad aknad*/
 	$("#window-riverdd").hide();
+//	$("#window-map").hide();
 	$("#window-wennerblom").hide();
 
 	/*Lohistatavad aknad*/
-	$( "#window-riverdd" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
-	$( "#window-wennerblom" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false})
-	.resizable({alsoResize: "#window-wennerblom .form"});
+	$( ".window" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+	$( "#window-wennerblom" ).resizable({alsoResize: "#window-wennerblom #wb-table",
+		maxWidth: 500,
+		minWidth: 500});
 
-	$( "#window-map" ).draggable({snap: true, handle: ".handler", containment: "#desktop", scroll: false})
-	.resizable({alsoResize: "#map"});
+	$( "#window-map" ).resizable({alsoResize: "#map"});
 	$( "#map" ).resizable();
 
 	/*Nupu alla vajutades stiili muutmine*/
@@ -28,6 +30,12 @@ $(function(){
 
     $("#bt_module_2").click(function(){
     	$("#window-wennerblom").toggle();
+    	$(".wb-results").toggle();
+    });
+
+    $(".handler").mousedown(function(){
+    	$(".window").removeClass("front");
+    	$(this).parent().addClass("front");
     });
 
 	/*------J6eproovi moodul------*/
@@ -54,8 +62,43 @@ $(function(){
 	});
 
 	/*Wennerblomi moodul*/
+	var res_counter=0; // tulemuste loendur
 	$("#bt_wb_calc").click(function(){
-         $("#desktop").append()
+		res_counter++;
+
+		var title = "Tulemus "+res_counter;
+		var id = "window-wb-results-"+res_counter;
+
+		//javascriptiga tulemuste akna kirjutamine htmli... sigh. Parem lahendus oleks tore.
+		$("#desktop").append("<div id='"+id+"' class='window wb-results'>\
+			<div class='handler'>"+title+"</div><div class='window-wrapper'>\
+			<ul><li><a href='#tabs-1'>Tabel 1</a></li><li><a href='#tabs-2'>Tabel 2</a></li>\
+			<li><a href='#tabs-3'>Graafik P</a></li><li><a href='#tabs-4'>Graafik N</a></li>\
+			</ul><div id='tabs-1'></div><div id='tabs-2'></div><div id='tabs-3'><div class='graph'></div></div>\
+			<div id='tabs-4'><div class='graph'></div></div></div></div>");
+
+		$( "#"+id ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+		$( "#"+id+" .window-wrapper" ).tabs();
+
+        //TODO reaalsed andmed sisestada
+		$.plot($( "#"+id+" #tabs-3 .graph" ), [
+			   {
+			       color: "#919733",
+				   data: [[0, 3+res_counter*2], [1, 8+res_counter*4], [2, 66+res_counter*0.2], [4, 13], [6, 1+res_counter], [7, 22]],
+				   bars: { show: true }
+			   }
+
+		]);
+
+		$.plot($( "#"+id+" #tabs-4 .graph" ), [
+			   {
+			   	color: "#104E8B",
+				   data: [[0, 1+res_counter*3], [1, 2*res_counter], [2, 12*res_counter*0.2], [4, 1], [6, 1+res_counter], [7, 22]],
+				   bars: { show: true }
+			   }
+
+		]);
+
 	});
 
 });

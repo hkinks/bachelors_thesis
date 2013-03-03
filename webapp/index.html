@@ -5,7 +5,7 @@
 
     <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.0.min.js"></script>
     <script type="text/javascript" src="http://code.jquery.com/ui/1.10.0/jquery-ui.js"></script>
-    <script src="http://javascript.www.rgraph.net/libraries/combined.html/RGraph.common.core.js/RGraph.common.dynamic.js/RGraph.common.effects.js/RGraph.common.tooltips.js/RGraph.common.key.js/RGraph.bar.js" ></script>
+    <script type="text/javascript" src="js/lib/flot/jquery.flot.js"></script>
 
     <link rel="stylesheet" type="text/css" href="http://code.jquery.com/ui/1.10.0/themes/base/jquery-ui.css"/>
     <link rel="stylesheet" type="text/css" href="css/style.css?version=1"/>
@@ -35,35 +35,53 @@
     </div>
     <div id="window-riverdd" class="window">
         <div class="handler">Jõe segunenud ristlõike kaugus</div>
-        <div class="form">
-            <label>Kood</label>
-            <input type="text" id="code">
-            <label>Nimi</label>
-            <input type="text" id="name">
-            <label>Käänulisus</label>
-            <input type="text" id="m_index">
-            <label>Laius</label>
-            <input type="text" id="width">
-            <label>Sügavus</label>
-            <input type="text" id="depth">
-            <label>Sissevool</label>
-            <span>Keskelt</span> <input type="radio" name="inflow" value="true">
-            <span>Äärest</span> <input type="radio" name="inflow" value="false" checked>
-            <label>Kaugus:</label>
-            <div id="riverdd-result"></div>
+        <table>
+            <tr>
+                <td>Kood</td>
+                <td><input type="text" id="code"></td>
+            </tr>
+            <tr>
+                <td>Nimi</td>
+                <td><input type="text" id="name"></td>
+            </tr>
+            <tr>
+                <td>Looklevus</td>
+                <td><input type="text" id="m_index"></td>
+            </tr>
+            <tr>
+                <td>Laius</td>
+                <td><input type="text" id="width"></td>
+            </tr>
+            <tr>
+                <td>Sügavus</td>
+                <td><input type="text" id="depth"></td>
+            </tr>
+            <tr>
+                <td>Keskelt</td>
+                <td><input type="radio" name="inflow" value="true"></td>
+            </tr>
+            <tr>
+                <td>Äärest</td>
+                <td><input type="radio" name="inflow" value="false" checked></td>
+            </tr>
+            <tr>
+                <td>Kaugus</td>
+                <td><span id="riverdd-result"></span></td>
+            </tr>
+
+        </table>
             <div class="form-buttons">
                 <button id="bt_data_tool">Kaardilt</button>
                 <button id="bt_submit">Arvuta</button>
             </div>
         </div>
-    </div>
     <div id="window-wennerblom" class="window">
         <div class="handler">Wennerblom</div>
         <div class="form">
             <div class="form-buttons">
                 <button id="bt_wb_calc">Arvuta</button>
             </div>
-            <div id="table">
+            <div id="wb-table">
                 <table>
                     <tr>
                         <td>Nimi</td>
@@ -283,6 +301,7 @@
         </div>
     </div>
 </div>
+
 
 <script src="http://cdn.leafletjs.com/leaflet-0.4/leaflet.js"></script>
 <script type="text/javascript" src="http://tile.cloudmade.com/wml/latest/web-maps-lite.js"></script>
