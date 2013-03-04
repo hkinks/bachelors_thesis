@@ -5,9 +5,14 @@ $(function(){
 	$("#window-riverdd").hide();
 //	$("#window-map").hide();
 	$("#window-wennerblom").hide();
+	$("#window-rivers").hide();
 
 	/*Lohistatavad aknad*/
-	$( ".window" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+	$( "#window-map" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+	$( "#window-riverdd" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+	$( "#window-wennerblom" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+
+	/*resizable windows*/
 	$( "#window-wennerblom" ).resizable({alsoResize: "#window-wennerblom #wb-table",
 		maxWidth: 500,
 		minWidth: 500});
@@ -31,6 +36,19 @@ $(function(){
     $("#bt_module_2").click(function(){
     	$("#window-wennerblom").toggle();
     	$(".wb-results").toggle();
+    });
+
+    $("#bt_rivers").click(function(){
+    	$("#window-rivers").toggle();
+
+		/*force tiling: map 90% - rivers 10% */
+        if($("#window-rivers").is(":visible")){
+        	$("#window-map").css("width","90%");
+        	$("#map").css("width","100%");
+        } else {
+        	$("#window-map").css("width","100%");
+			$("#map").css("width","100%");
+        }
     });
 
     /*Aktiivse akna esiletoomine*/
@@ -89,7 +107,7 @@ $(function(){
             $(this).parent().addClass("front");
         });
 
-        //TODO reaalsed andmed sisestada
+        //TODO: reaalsed andmed sisestada
 		$.plot($( "#"+id+" #tabs-3 .graph" ), [
 			   {
 			       color: "#919733",
@@ -105,10 +123,25 @@ $(function(){
 				   data: [[0, 1+res_counter*3], [1, 2*res_counter], [2, 12*res_counter*0.2], [4, 1], [6, 1+res_counter], [7, 22]],
 				   bars: { show: true }
 			   }
-
 		]);
+	});
 
+	/*J6gede hierarhia puu*/
+	$("#tree").dynatree({
+		onActivate: function(node) {
+			if (node.data.title == "Keila_1"){
 
+			};
+		},
+		children: [
+			{title: "Näidisandmed", isFolder: true, key: "examples",
+				children: [
+					{title: "Keila_1"},
+					{title: "Keila_2"},
+					{title: "Keila_3"}
+				]
+			}
+		]
 	});
 
 });

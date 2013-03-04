@@ -62,18 +62,6 @@ function onMapClick(e) {
 	var x = map.layerPointToContainerPoint(e.layerPoint).x;
 	var y = map.layerPointToContainerPoint(e.layerPoint).y;
 
-/*kihi parameetri moodustamine*/
-//	var layername = "";
-//	for (var key in overlays) {
-//		for(var i=0; i<map.options.layers.length; i++){
-//			var layer = map.options.layers[i].options.layers;
-//			if(overlays[key].options.layers == layer){
-//				if(layername.length>0)layername+=",";
-//				layername+=overlays[key].options.layers;
-//			}
-//		}
-//	}
-
 	popup.setLatLng(e.latlng);
 
 	/*Check which tool is enabled*/

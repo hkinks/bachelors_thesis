@@ -7,6 +7,9 @@
     <script type="text/javascript" src="http://code.jquery.com/ui/1.10.0/jquery-ui.js"></script>
     <script type="text/javascript" src="js/lib/flot/jquery.flot.js"></script>
 
+    <script type="text/javascript" src="js/lib/tree/jquery.dynatree.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="js/lib/tree/skin/ui.dynatree.css?version=1"/>
+
     <link rel="stylesheet" type="text/css" href="http://code.jquery.com/ui/1.10.0/themes/base/jquery-ui.css"/>
     <link rel="stylesheet" type="text/css" href="css/style.css?version=1"/>
     <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.4/leaflet.css" />
@@ -25,6 +28,7 @@
         <li><button id="bt_module_map" class="module-button selected">Kaart</button></li>
         <li><button id="bt_module_1" class="module-button">Jõeproov</button></li>
         <li><button id="bt_module_2" class="module-button">Wennerblom</button></li>
+        <li><button id="bt_rivers" class="module-button">Jõed</button></li>
     </ul>
 </div>
 <div id="desktop">
@@ -299,6 +303,10 @@
 
             </div>
         </div>
+    </div>
+    <div id="window-rivers" class="window">
+        <div class="handler">Jõed</div>
+        <div id="tree"> </div>
     </div>
 </div>
 
