@@ -33,6 +33,7 @@ $(function(){
     	$(".wb-results").toggle();
     });
 
+    /*Aktiivse akna esiletoomine*/
     $(".handler").mousedown(function(){
     	$(".window").removeClass("front");
     	$(this).parent().addClass("front");
@@ -76,9 +77,17 @@ $(function(){
 			<li><a href='#tabs-3'>Graafik P</a></li><li><a href='#tabs-4'>Graafik N</a></li>\
 			</ul><div id='tabs-1'></div><div id='tabs-2'></div><div id='tabs-3'><div class='graph'></div></div>\
 			<div id='tabs-4'><div class='graph'></div></div></div></div>");
-
-		$( "#"+id ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+		/*jquery tabs*/
 		$( "#"+id+" .window-wrapper" ).tabs();
+
+        /*korduv kood... akende funktsionaalsuse laiendamine allesloodud aknale.
+        Kuigi klassinimi on paigas, ei tea javascript uutest objektidest midagi.*/
+		$( "#"+id ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+        /*aktiivse akna esiletoomine.*/
+        $(".handler").mousedown(function(){
+            $(".window").removeClass("front");
+            $(this).parent().addClass("front");
+        });
 
         //TODO reaalsed andmed sisestada
 		$.plot($( "#"+id+" #tabs-3 .graph" ), [
@@ -98,6 +107,7 @@ $(function(){
 			   }
 
 		]);
+
 
 	});
 
