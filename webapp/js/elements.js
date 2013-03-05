@@ -41,9 +41,9 @@ $(function(){
     $("#bt_rivers").click(function(){
     	$("#window-rivers").toggle();
 
-		/*force tiling: map 90% - rivers 10% */
+		/*force tiling */
         if($("#window-rivers").is(":visible")){
-        	$("#window-map").css("width","90%");
+        	$("#window-map").css("width","85%");
         	$("#map").css("width","100%");
         } else {
         	$("#window-map").css("width","100%");
@@ -90,7 +90,7 @@ $(function(){
 
 		//javascriptiga tulemuste akna kirjutamine htmli... sigh. Parem lahendus oleks tore.
 		$("#desktop").append("<div id='"+id+"' class='window wb-results'>\
-			<div class='handler'>"+title+"</div><div class='window-wrapper'>\
+			<div class='handler'>"+title+"<div class='bt_close'></div></div><div class='window-wrapper'>\
 			<ul><li><a href='#tabs-1'>Tabel 1</a></li><li><a href='#tabs-2'>Tabel 2</a></li>\
 			<li><a href='#tabs-3'>Graafik P</a></li><li><a href='#tabs-4'>Graafik N</a></li>\
 			</ul><div id='tabs-1'></div><div id='tabs-2'></div><div id='tabs-3'><div class='graph'></div></div>\
@@ -105,6 +105,10 @@ $(function(){
         $(".handler").mousedown(function(){
             $(".window").removeClass("front");
             $(this).parent().addClass("front");
+        });
+
+        $(".bt_close").click(function(){
+            $(this).parent().parent().hide();
         });
 
         //TODO: reaalsed andmed sisestada

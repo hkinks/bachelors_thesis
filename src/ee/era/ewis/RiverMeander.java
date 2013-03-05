@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/*Class for testing riverdd mode*/
+/*Class for testing riverdd model and river meander index*/
 public class RiverMeander {
     public static void main(String[] args) throws SQLException, IOException {
         PSQLConnection connection = new PSQLConnection();
