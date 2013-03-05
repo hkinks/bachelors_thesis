@@ -1,4 +1,4 @@
-/*design elements and panels*/
+/*design elements, windows, buttons etc*/
 $(function(){
 
 	/*alguses peidetavad aknad*/
@@ -101,14 +101,16 @@ $(function(){
         /*korduv kood... akende funktsionaalsuse laiendamine allesloodud aknale.
         Kuigi klassinimi on paigas, ei tea javascript uutest objektidest midagi.*/
 		$( "#"+id ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
+
         /*aktiivse akna esiletoomine.*/
         $(".handler").mousedown(function(){
             $(".window").removeClass("front");
             $(this).parent().addClass("front");
         });
 
+		/*Sulgemise nupp*/
         $(".bt_close").click(function(){
-            $(this).parent().parent().hide();
+            $(this).parent().parent().remove();
         });
 
         //TODO: reaalsed andmed sisestada
