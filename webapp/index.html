@@ -41,32 +41,32 @@
         <div class="handler">Jõe segunenud ristlõike kaugus</div>
         <table>
             <tr>
-                <td>Kood</td>
+                <td><label for="code">Kood</label></td>
                 <td><input type="text" id="code"></td>
             </tr>
             <tr>
-                <td>Nimi</td>
+                <td><label for="name">Nimi</label></td>
                 <td><input type="text" id="name"></td>
             </tr>
             <tr>
-                <td>Looklevus</td>
+                <td><label for="m_index">Looklevus</label></td>
                 <td><input type="text" id="m_index"></td>
             </tr>
             <tr>
-                <td>Laius</td>
+                <td><label for="width">Laius</label></td>
                 <td><input type="text" id="width"></td>
             </tr>
             <tr>
-                <td>Sügavus</td>
+                <td><label for="depth">Sügavus</label></td>
                 <td><input type="text" id="depth"></td>
             </tr>
             <tr>
-                <td>Keskelt</td>
-                <td><input type="radio" name="inflow" value="true"></td>
+                <td><label for="inflow_center">Keskelt</label></td>
+                <td><input id="inflow_center" type="radio" name="inflow" value="true"></td>
             </tr>
             <tr>
-                <td>Äärest</td>
-                <td><input type="radio" name="inflow" value="false" checked></td>
+                <td><label for="inflow_side">Äärest</label></td>
+                <td><input id="inflow_side" type="radio" name="inflow" value="false" checked></td>
             </tr>
             <tr>
                 <td>Kaugus</td>
@@ -88,215 +88,215 @@
             <div id="wb-table">
                 <table>
                     <tr>
-                        <td>Nimi</td>
-                        <td><input type="text"    id="B2" > </td>
+                        <td><label for="B2">Nimi</label></td>
+                        <td><input type="text" id="B2"></td>
                     </tr>
                     <tr>
-                        <td>Aastad</td>
+                        <td><label for="B3">Aastad</label></td>
                         <td><input type="text" id="B3" > </td>
                     </tr>
                     <tr>
-                        <td>Pindala</td>
+                        <td><label for="B4">Pindala</label></td>
                         <td><input type="text" id="B4" > </td>
                     </tr>
                     <tr>
-                        <td>Äravool, aastakeskmine väärtus (m3/s)</td>
+                        <td><label for="B5">Äravool, aastakeskmine väärtus (m3/s)</label></td>
                         <td><input type="text" id="B5" > </td>
                     </tr>
                     <tr>
-                        <td>Äravool (mm/a)</td>
+                        <td><label for="B6">Äravool (mm/a)</label></td>
                         <td><input type="text" id="B6" > </td>
                     </tr>
                     <tr>
-                        <td>Metsamaa pindala (km2)</td>
+                        <td><label for="B7">Metsamaa pindala (km2)</label></td>
                         <td><input type="text" id="B7" > </td>
                     </tr>
                     <tr>
-                        <td>Viljakaid metsamuldi kl. I (%)</td>
+                        <td><label for="B8">Viljakaid metsamuldi kl. I (%)</label></td>
                         <td><input type="text" id="B8" > </td>
                     </tr>
                     <tr>
-                        <td>Viljakaid metsamuldi kl. II (%)</td>
+                        <td><label for="B9">Viljakaid metsamuldi kl. II (%)</label></td>
                         <td><input type="text" id="B9" > </td>
                     </tr>
                     <tr>
-                        <td>Lõppraiet aastas (%)</td>
+                        <td><label for="B10">Lõppraiet aastas (%)</label></td>
                         <td><input type="text" id="B10"> </td>
                     </tr>
                     <tr>
-                        <td>Kuivendatud metsa aastas (% metsaalast)</td>
+                        <td><label for="B11">Kuivendatud metsa aastas (% metsaalast)</label></td>
                         <td><input type="text" id="B11"> </td>
                     </tr>
                     <tr>
-                        <td>Väetatud metsa aastas (% metsaalast)</td>
+                        <td><label for="B12">Väetatud metsa aastas (% metsaalast)</label></td>
                         <td><input type="text" id="B12"> </td>
                     </tr>
                     <tr>
-                        <td>Soid / märgalasid (km2)</td>
+                        <td><label for="B13">Soid / märgalasid (km2)</label></td>
                         <td><input type="text" id="B13"> </td>
                     </tr>
                     <tr>
-                        <td>Järvi (km2)</td>
+                        <td><label for="B14">Järvi (km2)</label></td>
                         <td><input type="text" id="B14"> </td>
                     </tr>
                     <tr>
-                        <td>Põllu- ja karjamaid (km2)</td>
+                        <td><label for="B15">Põllu- ja karjamaid (km2)</label></td>
                         <td><input type="text" id="B15"> </td>
                     </tr>
                     <tr>
-                        <td>Muid alasid (km2)</td>
+                        <td><label for="B16">Muid alasid (km2)</label></td>
                         <td><input type="text" id="B16"> </td>
                     </tr>
                     <tr>
-                        <td>Talikultuuride all (% põllu- ja    karjamaast)</td>
+                        <td><label for="B17">Talikultuuride all (% põllu- ja karjamaast)</label></td>
                         <td><input type="text" id="B17"> </td>
                     </tr>
                     <tr>
-                        <td>N-ärakande vähenemine tänu    "rohelisele maale"(%)</td>
+                        <td><label for="B18">N-ärakande vähenemine tänu "rohelisele maale"(%)</label></td>
                         <td><input type="text" id="B18"> </td>
                     </tr>
                     <tr>
-                        <td>Loomühikud (lü)</td>
+                        <td><label for="B34">Loomühikud (lü)</label></td>
                         <td><input type="text" id="B34"> </td>
                     </tr>
                     <tr>
-                        <td>Piimalehmi (arv)</td>
+                        <td><label for="B35">Piimalehmi (arv)</label></td>
                         <td><input type="text" id="B35"> </td>
                     </tr>
                     <tr>
-                        <td>Fosforivabu pesuaineid kasutavaid    meiereisid (%)</td>
+                        <td><label for="B36">Fosforivabu pesuaineid kasutavaid meiereisid (%)</label></td>
                         <td><input type="text" id="B36"> </td>
                     </tr>
                     <tr>
-                        <td>Lüpsikojareovesi, ainult septik (%)</td>
+                        <td><label for="B37">Lüpsikojareovesi, ainult septik (%)</label></td>
                         <td><input type="text" id="B37"> </td>
                     </tr>
                     <tr>
-                        <td>Lüpsikojareovesi, septik + immutamine (%)</td>
+                        <td><label for="B38">Lüpsikojareovesi, septik + immutamine (%)</label></td>
                         <td><input type="text" id="B38"> </td>
                     </tr>
                     <tr>
-                        <td>Lüpsikojareovesi lägahoidlasse (%)</td>
+                        <td><label for="B39">Lüpsikojareovesi lägahoidlasse (%)</label></td>
                         <td><input type="text" id="B39"> </td>
                     </tr>
                     <tr>
-                        <td>Lekkivaid sõnnikuhoidlad (%)</td>
+                        <td><label for="B41">Lekkivaid sõnnikuhoidlad (%)</label></td>
                         <td><input type="text" id="B41"> </td>
                     </tr>
                     <tr>
-                        <td>Omapuhasteid (ie),</td>
+                        <td><label for="B42">Omapuhasteid (ie)</label></td>
                         <td><input type="text" id="B42"> </td>
                     </tr>
                     <tr>
-                        <td>- neist kuivkäimlaid (%)</td>
+                        <td><label for="B43">    - neist kuivkäimlaid (%)</label></td>
                         <td><input type="text" id="B43"> </td>
                     </tr>
                     <tr>
-                        <td>- neist ainult septik (%)</td>
+                        <td><label for="B44">    - neist ainult septik (%)</label></td>
                         <td><input type="text" id="B44"> </td>
                     </tr>
                     <tr>
-                        <td>N kogukoormus reoveepuhastitest (tonni N    / a)</td>
+                        <td><label for="B47">N kogukoormus reoveepuhastitest (tonni N / a)</label></td>
                         <td><input type="text" id="B47"> </td>
                     </tr>
                     <tr>
-                        <td>P kogukoormus reoveepuhastitest (kg P /    a)</td>
+                        <td><label for="B48">P kogukoormus reoveepuhastitest (kg P / a)</label></td>
                         <td><input type="text" id="B48"> </td>
                     </tr>
                     <tr>
-                        <td>RP (nr.2) üle 2000 ie (tonni N / a)</td>
+                        <td><label for="B49">RP (nr.2) üle 2000 ie (tonni N / a)</label></td>
                         <td><input type="text" id="B49"> </td>
                     </tr>
                     <tr>
-                        <td>RP (nr.2) üle 2000 ie (kg P / a)</td>
+                        <td><label for="B50">RP (nr.2) üle 2000 ie (kg P / a</label>)</td>
                         <td><input type="text" id="B50"> </td>
                     </tr>
                     <tr>
-                        <td>RP (nr.3) üle 2000 ie (tonni N / a)</td>
+                        <td><label for="B51">RP (nr.3) üle 2000 ie (tonni N / a)</label></td>
                         <td><input type="text" id="B51"> </td>
                     </tr>
                     <tr>
-                        <td>RP (nr.3) üle 2000 ie (kg P / a)</td>
+                        <td><label for="B52">RP (nr.3) üle 2000 ie (kg P / a)</label></td>
                         <td><input type="text" id="B52"> </td>
                     </tr>
                     <tr>
-                        <td>RP (nr.4) üle 2000 ie (tonni N / a)</td>
+                        <td><label for="B53">RP (nr.4) üle 2000 ie (tonni N / a)</label></td>
                         <td><input type="text" id="B53"> </td>
                     </tr>
                     <tr>
-                        <td>RP (nr.4) üle 2000 ie (kg P / a)</td>
+                        <td><label for="B54">RP (nr.4) üle 2000 ie (kg P / a)</label></td>
                         <td><input type="text" id="B54"> </td>
                     </tr>
                     <tr>
-                        <td>Muud RP-d (200-2000 ie)</td>
+                        <td><label for="B55">Muud RP-d (200-2000 ie)</label></td>
                         <td><input type="text" id="B55"> </td>
                     </tr>
                     <tr>
-                        <td>Puhastiga ühendatud (ie)</td>
+                        <td><label for="B56">Puhastiga ühendatud (ie)</label></td>
                         <td><input type="text" id="B56"> </td>
                     </tr>
                     <tr>
-                        <td>Fosfori vähenemine (%)</td>
+                        <td><label for="B57">Fosfori vähenemine (%)</label></td>
                         <td><input type="text" id="B57"> </td>
                     </tr>
                     <tr>
-                        <td>Lämmastiku vähenemine (%)</td>
+                        <td><label for="B58">Lämmastiku vähenemine (%)</label></td>
                         <td><input type="text" id="B58"> </td>
                     </tr>
                     <tr>
-                        <td>Otsevoolu- ja sademevesi</td>
+                        <td><label for="B59">Otsevoolu- ja sademevesi</label></td>
                         <td><input type="text" id="B59"> </td>
                     </tr>
                     <tr>
-                        <td>Osa RP-i P-heitest (%)</td>
+                        <td><label for="B60">Osa RP-i P-heitest (%)</label></td>
                         <td><input type="text" id="B60"> </td>
                     </tr>
                     <tr>
-                        <td>Osa RP-i N-heitest (%)</td>
+                        <td><label for="B61">Osa RP-i N-heitest (%)</label></td>
                         <td><input type="text" id="B61"> </td>
                     </tr>
                     <tr>
-                        <td>Tööstuse fosforiheide (kg/a)</td>
+                        <td><label for="B62">Tööstuse fosforiheide (kg/a)</label></td>
                         <td><input type="text" id="B62"> </td>
                     </tr>
                     <tr>
-                        <td>Tööstuse lämmastikuheide (kg/a)</td>
+                        <td><label for="B63">Tööstuse lämmastikuheide (kg/a)</label></td>
                         <td><input type="text" id="B63"> </td>
                     </tr>
                     <tr>
-                        <td>Kalakasvatuse fosforiheide (kg/a)</td>
+                        <td><label for="B64">Kalakasvatuse fosforiheide (kg/a)</label></td>
                         <td><input type="text" id="B64"> </td>
                     </tr>
                     <tr>
-                        <td>Kalakasvatustoodang (t/a)</td>
+                        <td><label for="B65">Kalakasvatustoodang (t/a)</label></td>
                         <td><input type="text" id="B65"> </td>
                     </tr>
                     <tr>
-                        <td>Lämmastiku sadenemine järvede pinnale    (kg/(km2a))</td>
+                        <td><label for="B66">Lämmastiku sadenemine järvede pinnale (kg/(km2a))</label></td>
                         <td><input type="text" id="B66"> </td>
                     </tr>
                     <tr>
-                        <td>Mõõdetud KHT mg/l</td>
+                        <td><label for="B68">Mõõdetud KHT mg/l</label></td>
                         <td><input type="text" id="B68"> </td>
                     </tr>
                     <tr>
-                        <td>Absorptsioonitegur 420/5</td>
+                        <td><label for="B69">Absorptsioonitegur 420/5</label></td>
                         <td><input type="text" id="B69"> </td>
                     </tr>
                     <tr>
-                        <td>pH</td>
+                        <td><label for="B70">pH</label></td>
                         <td><input type="text" id="B70"> </td>
                     </tr>
                     <tr>
-                        <td>Mõõdetud Püld µg/l</td>
+                        <td><label for="B71">Mõõdetud Püld µg/l</label></td>
                         <td><input type="text" id="B71"> </td>
                     </tr>
                     <tr>
-                        <td>Mõõdetud Nüld µg/l</td>
+                        <td><label for="B72">Mõõdetud Nüld µg/l</label></td>
                         <td><input type="text" id="B72"> </td>
                     </tr>
                     <tr>
-                        <td>Lüpsilehmad</td>
+                        <td><label for="B40">Lüpsilehmad</label></td>
                         <td><input type="text" id="B40"> </td>
                     </tr>
                 </table>

@@ -88,13 +88,26 @@ $(function(){
 		var title = "Tulemus "+res_counter;
 		var id = "window-wb-results-"+res_counter;
 
-		//javascriptiga tulemuste akna kirjutamine htmli... sigh. Parem lahendus oleks tore.
-		$("#desktop").append("<div id='"+id+"' class='window wb-results'>\
-			<div class='handler'>"+title+"<div class='bt_close'></div></div><div class='window-wrapper'>\
-			<ul><li><a href='#tabs-1'>Tabel 1</a></li><li><a href='#tabs-2'>Tabel 2</a></li>\
-			<li><a href='#tabs-3'>Graafik P</a></li><li><a href='#tabs-4'>Graafik N</a></li>\
-			</ul><div id='tabs-1'></div><div id='tabs-2'></div><div id='tabs-3'><div class='graph'></div></div>\
-			<div id='tabs-4'><div class='graph'></div></div></div></div>");
+		/*javascriptiga tulemuste akna kirjutamine htmli... Ilusam lahendus oleks tore.*/
+        //<editor-fold desc="create_window">
+        $("#desktop").append("" +
+            "<div id='"+id+"' class='window wb-results'>\
+                <div class='handler'>"+title+"<div class='bt_close'></div></div>\
+                <div class='window-wrapper'>\
+                <ul>\
+                    <li><a href='#tabs-1'>Tabel 1</a></li>\
+                    <li><a href='#tabs-2'>Tabel 2</a></li>\
+                    <li><a href='#tabs-3'>Graafik P</a></li>\
+                    <li><a href='#tabs-4'>Graafik N</a></li>\
+                </ul>\
+                <div id='tabs-1'></div>\
+                <div id='tabs-2'></div>\
+                <div id='tabs-3'><div class='graph'></div></div>\
+                <div id='tabs-4'><div class='graph'></div></div>\
+                </div>\
+			</div>\
+			");
+        //</editor-fold>
 		/*jquery tabs*/
 		$( "#"+id+" .window-wrapper" ).tabs();
 
@@ -135,9 +148,21 @@ $(function(){
 	/*J6gede hierarhia puu*/
 	$("#tree").dynatree({
 		onActivate: function(node) {
-			if (node.data.title == "Keila_1"){
+            /*Keila näidisandmete laadimine wennerblomi sisestustabelisse*/
+            function getSample(sample) {
+                $.ajax({
+                    type: "GET",
+                    url: "rest/wennerblom/" + sample,
+                    dataType: "json",
+                    success: function(result){
 
-			};
+                    }
+                });
+            }
+
+            if (node.data.title == "Keila_1"){
+                getSample("keila1");
+			}
 		},
 		children: [
 			{title: "Näidisandmed", isFolder: true, key: "examples",

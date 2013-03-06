@@ -7,13 +7,25 @@ var heitvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms
 });
 
 var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:KR_jarv_marts2011',
+    layers: 'ewis:kr_jarv_marts2011',
     format: 'image/png',
     transparent: true
 });
 
 var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:vooluvesi',
+    layers: 'ewis:kkr_vooluvesi_jaan2012',
+    format: 'image/png',
+    transparent: true
+});
+
+var corine = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+    layers: 'ewis:corine2006',
+    format: 'image/png',
+    transparent: true
+});
+
+var subbasins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+    layers: 'ewis:alamvalgalad_ktk',
     format: 'image/png',
     transparent: true
 });
@@ -34,7 +46,9 @@ var baseLayers = {
 var overlays = {
     "Heitvesi": heitvesi,
     "Jõed": vooluvesi,
-    "Järved": jarv
+    "Järved": jarv,
+    "Alamvalgalad": subbasins,
+    "Corine": corine
 };
 
 
@@ -42,10 +56,9 @@ map = new L.Map('map', {
     center: new L.LatLng(58.5, 25),
     zoom: 8,
     maxZoom: 15,
-    layers: [mapquest, vooluvesi, heitvesi],
+    layers: [mapquest, vooluvesi],
     zoomControl: true
 });
-
 
 L.control.layers(baseLayers, overlays, {collapsed: false}).addTo(map);
 map.addEventListener('click', onMapClick);

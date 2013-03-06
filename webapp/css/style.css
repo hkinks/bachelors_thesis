@@ -11,7 +11,7 @@ body {
 	color: #000000;
 	background-color: #fff;
 	font-size: 10pt;
-	font-family: Tahoma;
+	font-family: Tahoma,serif;
 	margin: 0;
 	padding: 0;
 	height: 100%;
@@ -86,8 +86,9 @@ body {
 	border: 1px solid #075284;
 	border-bottom: 0;
 	text-shadow:
-		0px -1px 0px rgba(31,31,31,0),
-		0px 1px 1px rgba(10,10,10,1);
+		0 -1px 0 rgba(31,31,31,0),
+		0 1px 1px rgba(10,10,10,1);
+    background-color: #1d8ed7;
 }
 
 .selected {
@@ -95,8 +96,8 @@ body {
 	border: 1px solid #075284;
 	border-bottom: 0;
 	text-shadow:
-		0px -1px 0px rgba(31,31,31,0),
-		0px 1px 1px rgba(10,10,10,1);
+		0 -1px 0 rgba(31,31,31,0),
+		0 1px 1px rgba(10,10,10,1);
 	background: -moz-linear-gradient(
 		top,
 		#0969aa 0%,
@@ -121,7 +122,6 @@ body {
 	height:15px;
 	cursor: move;
 	color: #eee;
-	padding: 0;
 	margin: 0;
 	padding-left: 10px;
 	background: -moz-linear-gradient(
@@ -132,6 +132,7 @@ body {
 		linear, left top, left bottom,
 		from(#259eea),
 		to(#0969aa));
+    background-color: #1d8ed7;
 }
 
 .front {
@@ -202,8 +203,9 @@ body {
 	border: 1px solid #075284;
 	border-bottom: 0;
 	text-shadow:
-		0px -1px 0px rgba(31,31,31,0),
-		0px 1px 1px rgba(10,10,10,1);
+		0 -1px 0 rgba(31,31,31,0),
+		0 1px 1px rgba(10,10,10,1);
+    background-color: #1d8ed7;
 }
 
 .window .selected, .window button:active{
@@ -211,8 +213,8 @@ body {
 	border: 1px solid #075284;
 	border-bottom: 0;
 	text-shadow:
-		0px -1px 0px rgba(31,31,31,0),
-		0px 1px 1px rgba(10,10,10,1);
+		0 -1px 0 rgba(31,31,31,0),
+		0 1px 1px rgba(10,10,10,1);
 	background: -moz-linear-gradient(
 		top,
 		#0969aa 0%,
@@ -221,6 +223,7 @@ body {
 		linear, left top, left bottom,
 		from(#0969aa),
 		to(#259eea));
+    background-color: #0969aa;
 }
 
 .form-buttons {
@@ -286,7 +289,7 @@ body {
 
 .tabPanel {
 	top:20px;
-	left:0px;
+	left:0;
 	width:100%;
 	height:220px;
 	background-color:#cad7e3;
