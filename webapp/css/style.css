@@ -297,13 +297,17 @@ body {
 }
 
 .wb-results {
-	width:500px;
+    right: 40%;
+    top: 90px;
+	width:600px;
 	height:400px;
 }
 
 .graph {
-	width: 460px;
-	height: 300px;
+	width: 580px;
+	height: 348px;
+    min-width: 400px;
+    margin: 0;
 }
 
 .width-90 {
@@ -312,6 +316,7 @@ body {
 }
 
 .wb-table table {
+    margin: 2em;
     border-collapse:collapse;
 }
 
@@ -343,4 +348,8 @@ body {
 
 .ui-corner-all {
 	border: none;
+}
+
+.ui-tabs .ui-tabs-panel {
+    padding: 0;
 }

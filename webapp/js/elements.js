@@ -67,7 +67,6 @@ $(function(){
 	$("#window-riverdd").hide();
 	$("#window-wennerblom").hide();
 	$("#window-rivers").hide();
-	$("#window-map").hide();
 
 	/*Lohistatavad aknad*/
 	$( "#window-map" ).draggable({ snap: true, handle: ".handler", containment: "#desktop", scroll: false});
@@ -97,10 +96,7 @@ $(function(){
 
     $("#bt_module_2").click(function(){
     	$("#window-wennerblom").toggle();
-        $("#window-rivers").toggle();
-    	$(".wb-results").toggle();
-    	$("#bt_rivers").toggleClass("selected");
-
+        $(".wb-results").toggle();
         getSample("keila1");
     });
 
@@ -273,31 +269,178 @@ $(function(){
                     "<tr><td>Kokku</td><td></td><td></td><td></td><td></td></tr>"+
                     "</table>");
 
-                //TODO: reaalsed andmed sisestada
-                $.plot($( "#"+id+" #tabs-3 .graph" ), [
-                    {
-                        color: "#919733",
-                        data: [[0, 3+res_counter*2], [1, 8+res_counter*4], [2, 66+res_counter*0.2], [4, 13], [6, 1+res_counter], [7, 22]],
-                        bars: { show: true }
-                    }
+                //l2mmastiku graafik
+                $("#"+id+" #tabs-3 .graph").each(function(){
+                    new Highcharts.Chart({
+                        chart: {
+                            renderTo: this,
+                            type: 'bar'
+                        },
+                        title: {
+                            text: 'Lämmastiku ärakanne'
+                        },
+                        subtitle: {
+                            text: 'Nitrogen runoff'
+                        },
+                        xAxis: {
+                            categories: ['Fallout from the air onto the surface of lakes',
+                                'Leakage from forests',
+                                'Leakage from agricultural land',
+                                'Leakage from wetlands',
+                                'Milking parlors and manure storage',
+                                'Septic tanks',
+                                'Wastewater treatment',
+                                'Runoff and rain',
+                                'Industrial waste water',
+                                'Fish farming'],
+                            title: {
+                                text: "Nitrogen"
+                            }
+                        },
+                        yAxis: {
+                            min: 0,
+                            title: {
+                                text: 'tons per year',
+                                align: 'high'
+                            },
+                            labels: {
+                                overflow: 'justify'
+                            }
+                        },
+                        tooltip: {
+                            formatter: function () {
+                                return '' +
+                                    this.series.name + ': ' + this.y + ' tons';
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                dataLabels: {
+                                    enabled: true
+                                }
+                            }
+                        },
+    //                    legend: {
+    //                        layout: 'vertical',
+    //                        align: 'right',
+    //                        verticalAlign: 'top',
+    //                        x: -100,
+    //                        y: 100,
+    //                        floating: true,
+    //                        borderWidth: 1,
+    //                        backgroundColor: '#FFFFFF',
+    //                        shadow: true
+    //                    },
+                        credits: {
+                            enabled: false
+                        },
+                        series: [
+                            {
+                                name: 'Natural',
+                                data: [107, 31, 635, 203, 2, 1111]
+                            },
+                            {
+                                name: 'Leakage',
+                                data: [133, 156, 947, 408, 6, 111]
+                            },
+                            {
+                                name: 'Air pollution',
+                                data: [973, 914, 4054, 732, 34, 2321]
+                            }
+                        ]
+                    });
 
-                ]);
+                });
 
-                $.plot($( "#"+id+" #tabs-4 .graph" ), [
-                    {
-                        color: "#104E8B",
-                        data: [[0, 1+res_counter*3], [1, 2*res_counter], [2, 12*res_counter*0.2], [4, 1], [6, 1+res_counter], [7, 22]],
-                        bars: { show: true }
-                    }
-                ]);
+                //Fosfori graafik
+                $("#"+id+" #tabs-4 .graph").each(function(){
+                    new Highcharts.Chart({
+                        chart: {
+                            renderTo: this,
+                            type: 'bar'
+                        },
+                        title: {
+                            text: 'Fosfori ärakanne'
+                        },
+                        subtitle: {
+                            text: 'Phosphorus runoff'
+                        },
+                        xAxis: {
+                            categories: ['Fallout from the air onto the surface of lakes',
+                                'Leakage from forests',
+                                'Leakage from agricultural land',
+                                'Leakage from wetlands',
+                                'Milking parlors and manure storage',
+                                'Septic tanks',
+                                'Wastewater treatment',
+                                'Runoff and rain',
+                                'Industrial waste water',
+                                'Fish farming'],
+                            title: {
+                                text: "Phosphorus"
+                            }
+                        },
+                        yAxis: {
+                            min: 0,
+                            title: {
+                                text: 'tons per year',
+                                align: 'high'
+                            },
+                            labels: {
+                                overflow: 'justify'
+                            }
+                        },
+                        tooltip: {
+                            formatter: function () {
+                                return '' +
+                                    this.series.name + ': ' + this.y + ' tons';
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                dataLabels: {
+                                    enabled: true
+                                }
+                            }
+                        },
+    //                    legend: {
+    //                        layout: 'vertical',
+    //                        align: 'right',
+    //                        verticalAlign: 'top',
+    //                        x: -100,
+    //                        y: 100,
+    //                        floating: true,
+    //                        borderWidth: 1,
+    //                        backgroundColor: '#FFFFFF',
+    //                        shadow: true
+    //                    },
+                        credits: {
+                            enabled: false
+                        },
+                        series: [
+                            {
+                                name: 'Natural',
+                                data: [107, 31, 635, 203, 2, 1111]
+                            },
+                            {
+                                name: 'Leakage',
+                                data: [133, 156, 947, 408, 6, 111]
+                            },
+                            {
+                                name: 'Air pollution',
+                                data: [973, 914, 4054, 732, 34, 2321]
+                            }
+                        ]
+                    });
+
+                });
+
 
             },
             error: function() {
                 alert("ERROR!");
             }
-
         });
-
 	});
 
 
