@@ -311,6 +311,15 @@ body {
 	left:0;
 }
 
+.wb-table table {
+    border-collapse:collapse;
+}
+
+.wb-table table td {
+    border: 1px solid black;
+    padding: 2px;
+}
+
 /*------window-rivers-------*/
 #window-rivers {
 	width: 15%;

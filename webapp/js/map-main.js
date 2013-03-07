@@ -95,26 +95,26 @@ function onMapClick(e) {
 }
 
 function getRiverData(latlngStr, bbox, width, height, x, y, layername){
-	var resturl = "rest/riverdd/layername="+layername+
-                  		"/bbox="+bbox+
-                  		"/height="+height+
-                  		"/width="+width+
-                  		"/x="+x+
-                  		"/y="+y;
+    var resturl = "rest/riverdd/layername="+layername+
+        "/bbox="+bbox+
+        "/height="+height+
+        "/width="+width+
+        "/x="+x+
+        "/y="+y;
 
-	$.ajax({
-		type: "GET",
-		url: resturl,
-		contentType:"application/json; charset=utf-8",
+    $.ajax({
+        type: "GET",
+        url: resturl,
+        contentType:"application/json; charset=utf-8",
         dataType:"json",
-		success: function(result) {
-			$("#code").val(result.code);
-			$("#name").val(result.name);
-			$("#length").val(result.length);
-			$("#width").val(result.width);
-			$("#m_index").val(result.m_index);
-		}
-	});
+        success: function(result) {
+            $("#code").val(result.code);
+            $("#name").val(result.name);
+            $("#length").val(result.length);
+            $("#width").val(result.width);
+            $("#m_index").val(result.m_index);
+        }
+    });
 }
 function getFeatureInfo(latlngStr, bbox, width, height, x, y, layername){
 	var resturl = "rest/getfeatureinfo/layername="+layername+

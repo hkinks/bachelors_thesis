@@ -1,4 +1,4 @@
-package ee.era.ewis;
+package ee.era.ewis.testing;
 
 import ee.era.ewis.model.River;
 import ee.era.ewis.model.RiverDDModel;
