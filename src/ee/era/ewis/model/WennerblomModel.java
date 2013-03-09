@@ -1,7 +1,5 @@
 package ee.era.ewis.model;
 
-import java.util.LinkedList;
-
 /**
  * WennerblomModel.java holds the fields and formulas for the model.
  * @author Hannes Kinks
@@ -1303,62 +1301,6 @@ public class WennerblomModel  {
     public double getP58() {
         return getP36() + getP55();
     }
-
-//    public LinkedList<String> getInputValues() {
-//        LinkedList<String> list = new LinkedList<String>();
-//        list.add(getB2());
-//        list.add(String.valueOf(getB3()));
-//        list.add(String.valueOf(getB4()));
-//        list.add(String.valueOf(getB5()));
-//        list.add(String.valueOf(getB7()));
-//        list.add(String.valueOf(getB8()));
-//        list.add(String.valueOf(getB9()));
-//        list.add(String.valueOf(getB10()));
-//        list.add(String.valueOf(getB11()));
-//        list.add(String.valueOf(getB12()));
-//        list.add(String.valueOf(getB13()));
-//        list.add(String.valueOf(getB14()));
-//        list.add(String.valueOf(getB15()));
-//        list.add(String.valueOf(getB17()));
-//        list.add(String.valueOf(getB18()));
-//        list.add(String.valueOf(getB34()));
-//        list.add(String.valueOf(getB35()));
-//        list.add(String.valueOf(getB36()));
-//        list.add(String.valueOf(getB37()));
-//        list.add(String.valueOf(getB38()));
-//        list.add(String.valueOf(getB39()));
-//        list.add(String.valueOf(getB41()));
-//        list.add(String.valueOf(getB42()));
-//        list.add(String.valueOf(getB43()));
-//        list.add(String.valueOf(getB44()));
-//        list.add(String.valueOf(getB47()));
-//        list.add(String.valueOf(getB48()));
-//        list.add(String.valueOf(getB49()));
-//        list.add(String.valueOf(getB50()));
-//        list.add(String.valueOf(getB51()));
-//        list.add(String.valueOf(getB52()));
-//        list.add(String.valueOf(getB53()));
-//        list.add(String.valueOf(getB54()));
-//        list.add(String.valueOf(getB55()));
-//        list.add(String.valueOf(getB56()));
-//        list.add(String.valueOf(getB57()));
-//        list.add(String.valueOf(getB58()));
-//        list.add(String.valueOf(getB59()));
-//        list.add(String.valueOf(getB60()));
-//        list.add(String.valueOf(getB61()));
-//        list.add(String.valueOf(getB62()));
-//        list.add(String.valueOf(getB63()));
-//        list.add(String.valueOf(getB64()));
-//        list.add(String.valueOf(getB65()));
-//        list.add(String.valueOf(getB66()));
-//        list.add(String.valueOf(getB68()));
-//        list.add(String.valueOf(getB69()));
-//        list.add(String.valueOf(getB70()));
-//        list.add(String.valueOf(getB71()));
-//        list.add(String.valueOf(getB72()));
-//        list.add(String.valueOf(getB40()));
-//        return list;
-//    }
 
 }
 

@@ -21,7 +21,8 @@ var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wm
 var corine = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
     layers: 'ewis:corine2006',
     format: 'image/png',
-    transparent: true
+    transparent: true,
+    maxZoom: 11
 });
 
 var subbasins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
@@ -51,11 +52,11 @@ var overlays = {
     "Corine": corine
 };
 
-
 map = new L.Map('map', {
     center: new L.LatLng(58.5, 25),
     zoom: 8,
     maxZoom: 15,
+    minZoom: 8,
     layers: [mapquest, vooluvesi],
     zoomControl: true
 });
@@ -116,6 +117,7 @@ function getRiverData(latlngStr, bbox, width, height, x, y, layername){
         }
     });
 }
+
 function getFeatureInfo(latlngStr, bbox, width, height, x, y, layername){
 	var resturl = "rest/getfeatureinfo/layername="+layername+
                   		"/bbox="+bbox+

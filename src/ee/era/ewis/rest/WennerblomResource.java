@@ -2,6 +2,8 @@ package ee.era.ewis.rest;
 
 import ee.era.ewis.model.WennerblomModel;
 import ee.era.ewis.model.testModels.Keila1;
+import ee.era.ewis.model.testModels.Keila2;
+import ee.era.ewis.model.testModels.Keila3;
 import org.json.JSONException;
 import org.json.JSONStringer;
 import org.json.JSONWriter;
@@ -10,6 +12,7 @@ import javax.ws.rs.GET;
 import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -17,117 +20,46 @@ import java.util.Iterator;
 @Path("wennerblom")
 @Produces("application/json")
 public class WennerblomResource {
+    private String inputFields[];
+
+    public WennerblomResource() {
+        inputFields = new String[]{"B2","B3","B4","B5","B7","B8","B9","B10","B11","B12","B13","B14","B15","B17","B18","B34","B35",
+                "B36","B37","B38","B39","B40","B41","B42","B43","B44","B47","B48","B49","B50","B51","B52","B53","B54","B55",
+                "B56","B57","B58","B59","B60","B61","B62","B63","B64","B65","B66","B69","B70","B71","B68","B72"};
+    }
+
     @GET
     @Path("sample/{sample}")
     public String getSample(@PathParam("sample") String sample) throws JSONException, NoSuchMethodException {
-        if (sample.equals("keila1")) {
-            Keila1 keila1 = new Keila1();
-            JSONStringer stringer = (JSONStringer) new JSONStringer()
-                    .object()
-                        .key("B2")
-                        .value(keila1.getB2())
-                        .key("B3")
-                        .value(keila1.getB3())
-                        .key("B4")
-                        .value(keila1.getB4())
-                        .key("B5")
-                        .value(keila1.getB5())
-                        .key("B7")
-                        .value(keila1.getB7())
-                        .key("B8")
-                        .value(keila1.getB8())
-                        .key("B9")
-                        .value(keila1.getB9())
-                        .key("B10")
-                        .value(keila1.getB10())
-                        .key("B11")
-                        .value(keila1.getB11())
-                        .key("B12")
-                        .value(keila1.getB12())
-                        .key("B13")
-                        .value(keila1.getB13())
-                        .key("B14")
-                        .value(keila1.getB14())
-                        .key("B15")
-                        .value(keila1.getB15())
-                        .key("B17")
-                        .value(keila1.getB17())
-                        .key("B18")
-                        .value(keila1.getB18())
-                        .key("B34")
-                        .value(keila1.getB34())
-                        .key("B35")
-                        .value(keila1.getB35())
-                        .key("B36")
-                        .value(keila1.getB36())
-                        .key("B37")
-                        .value(keila1.getB37())
-                        .key("B38")
-                        .value(keila1.getB38())
-                        .key("B39")
-                        .value(keila1.getB39())
-                        .key("B40")
-                        .value(keila1.getB40())
-                        .key("B41")
-                        .value(keila1.getB41())
-                        .key("B42")
-                        .value(keila1.getB42())
-                        .key("B43")
-                        .value(keila1.getB43())
-                        .key("B44")
-                        .value(keila1.getB44())
-                        .key("B47")
-                        .value(keila1.getB47())
-                        .key("B48")
-                        .value(keila1.getB48())
-                        .key("B49")
-                        .value(keila1.getB49())
-                        .key("B50")
-                        .value(keila1.getB50())
-                        .key("B51")
-                        .value(keila1.getB51())
-                        .key("B52")
-                        .value(keila1.getB52())
-                        .key("B53")
-                        .value(keila1.getB53())
-                        .key("B54")
-                        .value(keila1.getB54())
-                        .key("B55")
-                        .value(keila1.getB55())
-                        .key("B56")
-                        .value(keila1.getB56())
-                        .key("B57")
-                        .value(keila1.getB57())
-                        .key("B58")
-                        .value(keila1.getB58())
-                        .key("B59")
-                        .value(keila1.getB59())
-                        .key("B60")
-                        .value(keila1.getB60())
-                        .key("B61")
-                        .value(keila1.getB61())
-                        .key("B62")
-                        .value(keila1.getB62())
-                        .key("B63")
-                        .value(keila1.getB63())
-                        .key("B64")
-                        .value(keila1.getB64())
-                        .key("B65")
-                        .value(keila1.getB65())
-                        .key("B66")
-                        .value(keila1.getB66())
-                        .key("B68")
-                        .value(keila1.getB68())
-                        .key("B69")
-                        .value(keila1.getB69())
-                        .key("B70")
-                        .value(keila1.getB70())
-                        .key("B71")
-                        .value(keila1.getB71())
-                        .key("B72")
-                        .value(keila1.getB72())
-                    .endObject();
+        WennerblomModel wb = null;
+
+        if (sample.equals("keila1"))wb = new Keila1();
+        if(sample.equals("keila2"))wb = new Keila2();
+        if(sample.equals("keila3"))wb = new Keila3();
+
+        if ( wb != null ){
+            JSONStringer stringer = new JSONStringer();
+            JSONWriter array = stringer.array();
+
+            for (String inputField : inputFields) {
+                try {
+                    array.object()
+                            .key(inputField)
+                            .value(wb.getClass()
+                                    .getMethod("get" + inputField)
+                                    .invoke(wb))
+                            .endObject();
+                } catch (IllegalAccessException e) {
+                    e.printStackTrace();
+                } catch (InvocationTargetException e) {
+                    e.printStackTrace();
+                }
+            }
+            stringer.endArray();
+            System.out.println(stringer.toString());
+
             return stringer.toString();
+
         }
         return "Sample not found";
     }
@@ -139,57 +71,17 @@ public class WennerblomResource {
         ArrayList<String> dataArray =  new ArrayList<String>(Arrays.asList(data.split("&")));
         Iterator<String> iterator = dataArray.iterator();
 
-        model.setB2(String.valueOf(iterator.next()));
-        model.setB3(Integer.parseInt(iterator.next()));
-        model.setB4(Double.parseDouble(iterator.next()));
-        model.setB5(Double.parseDouble(iterator.next()));
-        model.setB7(Double.parseDouble(iterator.next()));
-        model.setB8(Double.parseDouble(iterator.next()));
-        model.setB9(Double.parseDouble(iterator.next()));
-        model.setB10(Double.parseDouble(iterator.next()));
-        model.setB11(Double.parseDouble(iterator.next()));
-        model.setB12(Double.parseDouble(iterator.next()));
-        model.setB13(Double.parseDouble(iterator.next()));
-        model.setB14(Double.parseDouble(iterator.next()));
-        model.setB15(Double.parseDouble(iterator.next()));
-        model.setB17(Double.parseDouble(iterator.next()));
-        model.setB18(Double.parseDouble(iterator.next()));
-        model.setB34(Double.parseDouble(iterator.next()));
-        model.setB35(Double.parseDouble(iterator.next()));
-        model.setB36(Double.parseDouble(iterator.next()));
-        model.setB37(Double.parseDouble(iterator.next()));
-        model.setB38(Double.parseDouble(iterator.next()));
-        model.setB39(Double.parseDouble(iterator.next()));
-        model.setB40(Double.parseDouble(iterator.next()));
-        model.setB41(Double.parseDouble(iterator.next()));
-        model.setB42(Double.parseDouble(iterator.next()));
-        model.setB43(Double.parseDouble(iterator.next()));
-        model.setB44(Double.parseDouble(iterator.next()));
-        model.setB47(Double.parseDouble(iterator.next()));
-        model.setB48(Double.parseDouble(iterator.next()));
-        model.setB49(Double.parseDouble(iterator.next()));
-        model.setB50(Double.parseDouble(iterator.next()));
-        model.setB51(Double.parseDouble(iterator.next()));
-        model.setB52(Double.parseDouble(iterator.next()));
-        model.setB53(Double.parseDouble(iterator.next()));
-        model.setB54(Double.parseDouble(iterator.next()));
-        model.setB55(Double.parseDouble(iterator.next()));
-        model.setB56(Double.parseDouble(iterator.next()));
-        model.setB57(Double.parseDouble(iterator.next()));
-        model.setB58(Double.parseDouble(iterator.next()));
-        model.setB59(Double.parseDouble(iterator.next()));
-        model.setB60(Double.parseDouble(iterator.next()));
-        model.setB61(Double.parseDouble(iterator.next()));
-        model.setB62(Double.parseDouble(iterator.next()));
-        model.setB63(Double.parseDouble(iterator.next()));
-        model.setB64(Double.parseDouble(iterator.next()));
-        model.setB65(Double.parseDouble(iterator.next()));
-        model.setB66(Double.parseDouble(iterator.next()));
-        model.setB68(Double.parseDouble(iterator.next()));
-        model.setB69(Double.parseDouble(iterator.next()));
-        model.setB70(Double.parseDouble(iterator.next()));
-        model.setB71(Double.parseDouble(iterator.next()));
-        model.setB72(Double.parseDouble(iterator.next()));
+        for (String inputField : inputFields) {
+            try {
+                model.getClass().getMethod("set"+inputField).invoke(model, String.valueOf(iterator.next()));
+            } catch (IllegalAccessException e) {
+                e.printStackTrace();
+            } catch (InvocationTargetException e) {
+                e.printStackTrace();
+            } catch (NoSuchMethodException e) {
+                e.printStackTrace();
+            }
+        }
 
         JSONStringer stringer = (JSONStringer) new JSONStringer()
                 .object()
@@ -346,8 +238,6 @@ public class WennerblomResource {
                     .value(roundDec(model.getP36()))
                     .key("P36p")
                     .value(roundDec(model.getP36() * 100 / model.getP58()))
-
-
 
                 .key("N40")
                     .value(roundDec(model.getN40()))

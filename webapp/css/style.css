@@ -300,12 +300,12 @@ body {
     right: 40%;
     top: 90px;
 	width:600px;
-	height:400px;
+	height:500px;
 }
 
 .graph {
 	width: 580px;
-	height: 348px;
+	height: 448px;
     min-width: 400px;
     margin: 0;
 }
@@ -316,6 +316,7 @@ body {
 }
 
 .wb-table table {
+    width: 550px;
     margin: 2em;
     border-collapse:collapse;
 }
@@ -352,4 +353,29 @@ body {
 
 .ui-tabs .ui-tabs-panel {
     padding: 0;
+}
+
+#empty {
+    display: none;
+    position: relative;
+    border: 5px solid #e1e1e1;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    height: 80px;
+    width: 300px;
+    padding: 20px;
+    top: 30%;
+    left: 40%;
+    text-align: center;
+}
+
+#empty h1 {
+    margin: auto;
+    color: #e1e1e1;
+    font-size: 2em;
+}
+
+#empty p {
+    margin-top: 10px;
+    color: #e1e1e1;
 }
