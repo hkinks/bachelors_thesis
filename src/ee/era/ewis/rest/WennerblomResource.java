@@ -33,7 +33,7 @@ public class WennerblomResource {
     public String getSample(@PathParam("sample") String sample) throws JSONException, NoSuchMethodException {
         WennerblomModel wb = null;
 
-        if (sample.equals("keila1"))wb = new Keila1();
+        if(sample.equals("keila1"))wb = new Keila1();
         if(sample.equals("keila2"))wb = new Keila2();
         if(sample.equals("keila3"))wb = new Keila3();
 
@@ -56,7 +56,6 @@ public class WennerblomResource {
                 }
             }
             stringer.endArray();
-            System.out.println(stringer.toString());
 
             return stringer.toString();
 

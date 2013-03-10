@@ -83,9 +83,9 @@ function initElements() {
             }
         });
         if(a==0){
-            $("#empty").show();
+            $("#empty").fadeIn(500);
         } else {
-            $("#empty").hide();
+            $("#empty").fadeOut(500);
         }
     });
 }
@@ -99,10 +99,11 @@ function riverdd() {
     });
 
     $("#bt_submit").click(function () {
-        var resturl = "rest/riverdd/calculate/inflow=" + $("#window-riverdd input:checked").val() +
-            "/mi=" + $("#m_index").val() +
-            "/width=" + $("#width").val() +
-            "/depth=" + $("#depth").val();
+        var resturl = "rest/riverdd/calculate/" +
+            "inflow=" + $("#window-riverdd input:checked").val() +
+            "&mi=" + $("#m_index").val() +
+            "&width=" + $("#width").val() +
+            "&depth=" + $("#depth").val();
         $.ajax({
             type: "GET",
             url: resturl,

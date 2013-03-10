@@ -1,5 +1,13 @@
 var map, popup;
 
+var crs = L.CRS.proj4js('EPSG:3301', '+proj=lcc +lat_1=59.33333333333334 +lat_2=58 +lat_0=57.51755393055556 ' +
+    '+lon_0=24 +x_0=500000 +y_0=6375000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
+    new L.Transformation(1, -370753, -1, 6624811));
+
+crs.scale = function(zoom) {
+    return 1 / (951.531 / Math.pow(2, zoom));
+};
+
 var heitvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
     layers: 'ewis:heitvesi',
     format: 'image/png',
@@ -13,7 +21,7 @@ var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
 });
 
 var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:kkr_vooluvesi_jaan2012',
+    layers: 'ewis:vooluvesi',
     format: 'image/png',
     transparent: true
 });
@@ -31,6 +39,12 @@ var subbasins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wm
     transparent: true
 });
 
+var basins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+    layers: 'ewis:valgalad',
+    format: 'image/png',
+    transparent: true
+});
+
 var cloudmadeUrl = 'http://{s}.tile.cloudmade.com/BC9A493B41014CAABB98F0471D759707/997/256/{z}/{x}/{y}.png',
     cloudmadeAttribution = 'Map data &copy; 2011 OpenStreetMap contributors, Imagery &copy; 2011 CloudMade',
     cloudmade = new L.TileLayer(cloudmadeUrl, {maxZoom: 20, attribution: cloudmadeAttribution});
@@ -39,25 +53,30 @@ var mapquestUrl = 'http://otile{s}.mqcdn.com/tiles/1.0.0/osm/{z}/{x}/{y}.png',
     mapquestAttribution = "",
     mapquest = new L.TileLayer(mapquestUrl, {maxZoom: 20, attribution: mapquestAttribution, subdomains: ['1','2','3','4']});
 
+var osm = new L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png');
+
 var baseLayers = {
     "CloudMade": cloudmade,
+    "OpenStreetMap": osm,
     "MapQuest": mapquest
 };
 
 var overlays = {
-    "Heitvesi": heitvesi,
-    "Jõed": vooluvesi,
-    "Järved": jarv,
+    "Corine": corine,
+    "Valgalad": basins,
     "Alamvalgalad": subbasins,
-    "Corine": corine
+    "Heitvesi": heitvesi,
+    "Järved": jarv,
+    "Jõed": vooluvesi
 };
 
 map = new L.Map('map', {
+    crs: crs,
     center: new L.LatLng(58.5, 25),
-    zoom: 8,
+    zoom: 2,
     maxZoom: 15,
-    minZoom: 8,
-    layers: [mapquest, vooluvesi],
+//    minZoom: 8,
+    layers: [vooluvesi],
     zoomControl: true
 });
 
@@ -97,11 +116,11 @@ function onMapClick(e) {
 
 function getRiverData(latlngStr, bbox, width, height, x, y, layername){
     var resturl = "rest/riverdd/layername="+layername+
-        "/bbox="+bbox+
-        "/height="+height+
-        "/width="+width+
-        "/x="+x+
-        "/y="+y;
+        "&bbox="+bbox+
+        "&height="+height+
+        "&width="+width+
+        "&x="+x+
+        "&y="+y;
 
     $.ajax({
         type: "GET",
@@ -120,11 +139,11 @@ function getRiverData(latlngStr, bbox, width, height, x, y, layername){
 
 function getFeatureInfo(latlngStr, bbox, width, height, x, y, layername){
 	var resturl = "rest/getfeatureinfo/layername="+layername+
-                  		"/bbox="+bbox+
-                  		"/height="+height+
-                  		"/width="+width+
-                  		"/x="+x+
-                  		"/y="+y;
+                  		"&bbox="+bbox+
+                  		"&height="+height+
+                  		"&width="+width+
+                  		"&x="+x+
+                  		"&y="+y;
 
 	$.ajax({
 		type: "GET",
