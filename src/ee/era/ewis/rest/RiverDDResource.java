@@ -43,7 +43,7 @@ public class RiverDDResource {
                 "&width=" + width +
                 "&format=image%2fpng" +
                 "&info_format=text%2fhtml" +
-                "&srs=epsg%3a3301" +
+                "&srs=epsg%3a4326" +
                 "&x=" + x +
                 "&y=" + y);
 

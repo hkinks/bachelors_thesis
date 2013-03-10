@@ -151,8 +151,7 @@ body {
 #window-map {
     position: absolute;
     top:70px;
-	height: 600px;
-	width: 600px;
+    height: 90%;
 	z-index: 0;
     border: 1px solid #0969aa;
     min-height: 300px;
