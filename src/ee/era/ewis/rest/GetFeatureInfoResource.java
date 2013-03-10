@@ -16,7 +16,7 @@ import java.net.URL;
 public class GetFeatureInfoResource {
 
     @GET
-    @Path("layername={layername}/bbox={bbox}/height={height}/width={width}/x={x}/y={y}")
+    @Path("layername={layername}&bbox={bbox}&height={height}&width={width}&x={x}&y={y}")
     public String getMapObject( @PathParam("layername") String layername,
                                          @PathParam("bbox") String bbox,
                                          @PathParam("height") int height,
@@ -34,7 +34,7 @@ public class GetFeatureInfoResource {
                 "&width=" + width +
                 "&format=image%2fpng" +
                 "&info_format=text%2fhtml" +
-                "&srs=epsg%3a4326" +
+                "&srs=epsg%3a3301" +
                 "&x=" + x +
                 "&y=" + y);
 

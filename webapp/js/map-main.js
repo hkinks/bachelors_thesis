@@ -1,10 +1,30 @@
 var map, popup;
 
-var heitvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:heitvesi',
-    format: 'image/png',
-    transparent: true
-});
+//var crs = L.CRS.proj4js('EPSG:3301', '+proj=lcc +lat_1=59.33333333333334 +lat_2=58 +lat_0=57.51755393055556 ' +
+//    '+lon_0=24 +x_0=500000 +y_0=6375000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
+//    new L.Transformation(1, -40500, -1, 5993000));
+
+var crs = L.CRS.proj4js('EPSG:3301', '+proj=lcc +lat_1=59.33333333333334 +lat_2=58 +lat_0=57.51755393055556 ' +
+    '+lon_0=24 +x_0=500000 +y_0=6375000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
+    new L.Transformation(1, -40500, -1, 7017000));
+
+crs.scale = function(zoom) {
+    return 1 / (4000 / Math.pow(2, zoom));
+};
+
+// wms template
+//var heitvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+//    layers: 'ewis:heitvesi',
+//    format: 'image/png',
+//    transparent: true
+//});
+
+//gwc wms
+//var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+//    layers: 'ewis:vooluvesi',
+//    format: 'image/png',
+//    transparent: true
+//});
 
 var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
     layers: 'ewis:kr_jarv_marts2011',
@@ -12,59 +32,77 @@ var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
     transparent: true
 });
 
-var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:vooluvesi',
-    format: 'image/png',
-    transparent: true
+var corine = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Acorine2006@EPSG%3A3301@png/{z}/{x}/{y}.png",
+    {tms: true,
+    noWrap: true,
+    reuseTiles: true,
+    updateWhenIdle: true,
+    tileSize: 256
 });
 
-var corine = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:corine2006',
-    format: 'image/png',
-    transparent: true,
-    maxZoom: 11
+var vooluvesi = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Avooluvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
+    {tms: true,
+    noWrap: true,
+    reuseTiles: true,
+    updateWhenIdle: true,
+    tileSize: 256
 });
 
-var subbasins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:alamvalgalad_ktk',
-    format: 'image/png',
-    transparent: true
+var heitvesi = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Aheitvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
+    {tms: true,
+    noWrap: true,
+    reuseTiles: true,
+    updateWhenIdle: true,
+    tileSize: 256
 });
 
-var basins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:valgalad',
-    format: 'image/png',
-    transparent: true
+var subbasins = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Aalamvalgalad_ktk@EPSG%3A3301@png/{z}/{x}/{y}.png",
+    {tms: true,
+    noWrap: true,
+    reuseTiles: true,
+    updateWhenIdle: true,
+    tileSize: 256
 });
 
-var cloudmadeUrl = 'http://{s}.tile.cloudmade.com/BC9A493B41014CAABB98F0471D759707/997/256/{z}/{x}/{y}.png',
-    cloudmadeAttribution = 'Map data &copy; 2011 OpenStreetMap contributors, Imagery &copy; 2011 CloudMade',
-    cloudmade = new L.TileLayer(cloudmadeUrl, {maxZoom: 20, attribution: cloudmadeAttribution});
+var basins = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Avalgalad@EPSG%3A3301@png/{z}/{x}/{y}.png",
+    {tms: true,
+    noWrap: true,
+    reuseTiles: true,
+    updateWhenIdle: true,
+    tileSize: 256
+});
 
-var mapquestUrl = 'http://otile{s}.mqcdn.com/tiles/1.0.0/osm/{z}/{x}/{y}.png',
-    mapquestAttribution = "",
-    mapquest = new L.TileLayer(mapquestUrl, {maxZoom: 20, attribution: mapquestAttribution, subdomains: ['1','2','3','4']});
+var maaamet = new L.TileLayer("http://tiles.maaamet.ee/tm/s/1.0.0/kaart/{z}/{x}/{y}.png",
+    {tms: true,
+    reuseTiles: true,
+    updateWhenIdle: true,
+    attribution: "Aluskaart: <a href='http://www.maaamet.ee'>Maa-amet</a>",
+    tileSize: 256
+});
+
+var osm = new L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png');
 
 var baseLayers = {
-    "CloudMade": cloudmade,
-    "MapQuest": mapquest
+    "Aluskaart": maaamet
 };
 
 var overlays = {
     "Corine": corine,
-    "Alamvalgalad": subbasins,
     "Valgalad": basins,
+    "Alamvalgalad": subbasins,
     "Heitvesi": heitvesi,
     "Järved": jarv,
     "Jõed": vooluvesi
 };
 
 map = new L.Map('map', {
-    center: new L.LatLng(58.5, 25),
-    zoom: 8,
-    maxZoom: 15,
-    minZoom: 8,
-    layers: [mapquest],
+    crs: crs,
+    center: new L.LatLng(58.5, 25.4),
+    zoom: 3,
+    maxZoom: 13,
+    minZoom: 3,
+    maxBounds: new L.LatLngBounds(new L.LatLng(56,17), new L.LatLng(60, 35)),
+    layers: [maaamet],
     zoomControl: true
 });
 
@@ -85,6 +123,9 @@ function onMapClick(e) {
 
 	popup.setLatLng(e.latlng);
 
+    popup.setContent("Coords: "+e.latlng +"\n Zoom:"+map.getZoom());
+    map.openPopup(popup);
+
 	/*Check which tool is enabled*/
 	var toolList = ["bt_data_tool"];
 	for (var i=0; i < toolList.length; i++){
@@ -97,6 +138,9 @@ function onMapClick(e) {
 		    		var layername = "ewis:vooluvesi";
 		    		getRiverData(latlngStr, bbox, width, height, x, y, layername);
 		    	break;
+                default:
+
+                break;
 		    }
 		}
 	}
@@ -104,11 +148,11 @@ function onMapClick(e) {
 
 function getRiverData(latlngStr, bbox, width, height, x, y, layername){
     var resturl = "rest/riverdd/layername="+layername+
-        "/bbox="+bbox+
-        "/height="+height+
-        "/width="+width+
-        "/x="+x+
-        "/y="+y;
+        "&bbox="+bbox+
+        "&height="+height+
+        "&width="+width+
+        "&x="+x+
+        "&y="+y;
 
     $.ajax({
         type: "GET",
@@ -127,11 +171,11 @@ function getRiverData(latlngStr, bbox, width, height, x, y, layername){
 
 function getFeatureInfo(latlngStr, bbox, width, height, x, y, layername){
 	var resturl = "rest/getfeatureinfo/layername="+layername+
-                  		"/bbox="+bbox+
-                  		"/height="+height+
-                  		"/width="+width+
-                  		"/x="+x+
-                  		"/y="+y;
+                  		"&bbox="+bbox+
+                  		"&height="+height+
+                  		"&width="+width+
+                  		"&x="+x+
+                  		"&y="+y;
 
 	$.ajax({
 		type: "GET",
