@@ -13,7 +13,7 @@ var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
 });
 
 var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
-    layers: 'ewis:kkr_vooluvesi_jaan2012',
+    layers: 'ewis:vooluvesi',
     format: 'image/png',
     transparent: true
 });
@@ -27,6 +27,12 @@ var corine = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms",
 
 var subbasins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
     layers: 'ewis:alamvalgalad_ktk',
+    format: 'image/png',
+    transparent: true
+});
+
+var basins = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+    layers: 'ewis:valgalad',
     format: 'image/png',
     transparent: true
 });
@@ -45,11 +51,12 @@ var baseLayers = {
 };
 
 var overlays = {
-    "Heitvesi": heitvesi,
-    "Jõed": vooluvesi,
-    "Järved": jarv,
+    "Corine": corine,
     "Alamvalgalad": subbasins,
-    "Corine": corine
+    "Valgalad": basins,
+    "Heitvesi": heitvesi,
+    "Järved": jarv,
+    "Jõed": vooluvesi
 };
 
 map = new L.Map('map', {
@@ -57,7 +64,7 @@ map = new L.Map('map', {
     zoom: 8,
     maxZoom: 15,
     minZoom: 8,
-    layers: [mapquest, vooluvesi],
+    layers: [mapquest],
     zoomControl: true
 });
 

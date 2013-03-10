@@ -56,7 +56,6 @@ public class WennerblomResource {
                 }
             }
             stringer.endArray();
-            System.out.println(stringer.toString());
 
             return stringer.toString();
 
