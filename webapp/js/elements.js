@@ -430,6 +430,16 @@ $(function(){
 	$("#tree").dynatree({
 		onActivate: function(node) {
             getWbData(node.data.title);
+
+            if (node.data.title == "keila1"){
+                getFeature("ewis:valgalad", "323");
+            }
+            if (node.data.title == "keila2"){
+                getFeature("ewis:valgalad", "322");
+            }
+            if (node.data.title == "keila3"){
+                getFeature("ewis:valgalad", "321");
+            }
 		},
 		children: [
 			{title: "Näidisandmed", isFolder: true, key: "examples",

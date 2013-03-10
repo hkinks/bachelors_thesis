@@ -1,8 +1,70 @@
 var map, popup;
 
-//var crs = L.CRS.proj4js('EPSG:3301', '+proj=lcc +lat_1=59.33333333333334 +lat_2=58 +lat_0=57.51755393055556 ' +
-//    '+lon_0=24 +x_0=500000 +y_0=6375000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
-//    new L.Transformation(1, -40500, -1, 5993000));
+
+/*geojson style and highlighting functions*/
+function style(feature) {
+    return {
+        weight: 2,
+        opacity: 0.9,
+        color: '#0083CF',
+        fillOpacity: 0.2
+    };
+}
+function highlightFeature(e) {
+    var layer = e.target;
+    layer.setStyle({
+        weight: 2,
+        opacity: 0.9,
+        color: '#F00',
+        fillOpacity: 0.2
+    });
+}
+function resetHighlight(e) {
+    var layer = e.target
+    layer.setStyle({
+        weight: 2,
+        opacity: 0.9,
+        color: '#0083CF',
+        fillOpacity: 0.2
+    });
+}
+function zoomToFeature(e) {
+    map.fitBounds(e.target.getBounds());
+}
+function onEachFeature(feature, layer) {
+    layer.on({
+        mouseover: highlightFeature,
+        mouseout: resetHighlight,
+        click: zoomToFeature
+    });
+}
+function getFeature(layer, feature) {
+
+    var geoJsonUrl = "http://ewis.servebeer.com/geoserver/ewis/ows" +
+        "?service=WFS" +
+        "&version=1.0.0" +
+        "&request=GetFeature" +
+        "&typeName=" + layer +
+        "&maxFeatures=1" +
+        "&outputFormat=text/javascript" +
+        "&srsName=EPSG:4326" +
+        "&format_options=callback:loadGeoJson" +
+        "&featureID="+feature;
+    console.log(geoJsonUrl);
+    $.ajax({
+        jsonpCallback: 'loadGeoJson',
+        url: geoJsonUrl,
+        dataType: 'jsonp',
+        success: function (data) {
+            console.log("success");
+            geojson.clearLayers();
+            geojson.addData(data);
+        },
+        error: function () {
+            console.log("Error loading geojson");
+        }
+    });
+}
 
 var crs = L.CRS.proj4js('EPSG:3301', '+proj=lcc +lat_1=59.33333333333334 +lat_2=58 +lat_0=57.51755393055556 ' +
     '+lon_0=24 +x_0=500000 +y_0=6375000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs',
@@ -106,6 +168,14 @@ map = new L.Map('map', {
     zoomControl: true
 });
 
+var geojson = L.geoJson(null, {
+    style: style,
+    onEachFeature: onEachFeature}).addTo(map);
+
+
+//getFeature("ewis:vooluvesi", "1890");
+
+/*Controls*/
 L.control.layers(baseLayers, overlays, {collapsed: false}).addTo(map);
 map.addEventListener('click', onMapClick);
 
@@ -123,8 +193,8 @@ function onMapClick(e) {
 
 	popup.setLatLng(e.latlng);
 
-    popup.setContent("Coords: "+e.latlng +"\n Zoom:"+map.getZoom());
-    map.openPopup(popup);
+//    popup.setContent("Coords: "+e.latlng +"\n Zoom:"+map.getZoom());
+//    map.openPopup(popup);
 
 	/*Check which tool is enabled*/
 	var toolList = ["bt_data_tool"];
@@ -146,7 +216,7 @@ function onMapClick(e) {
 	}
 }
 
-function getRiverData(latlngStr, bbox, width, height, x, y, layername){
+function getRiverData(bbox, width, height, x, y, layername){
     var resturl = "rest/riverdd/layername="+layername+
         "&bbox="+bbox+
         "&height="+height+
@@ -169,7 +239,7 @@ function getRiverData(latlngStr, bbox, width, height, x, y, layername){
     });
 }
 
-function getFeatureInfo(latlngStr, bbox, width, height, x, y, layername){
+function getFeatureInfo(bbox, width, height, x, y, layername){
 	var resturl = "rest/getfeatureinfo/layername="+layername+
                   		"&bbox="+bbox+
                   		"&height="+height+
