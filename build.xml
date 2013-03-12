@@ -9,6 +9,7 @@
     <property name="config.dir" value="config"/>
     <property name="webapp.dir" value="webapp"/>
     <property name="main-class" value="EwisLauncher"/>
+    <property name="port" value="8080"/>
 
     <target name="fetch-jars" depends="install-ivy">
         <ivy:retrieve pattern="lib/[artifact]-[revision].[ext]" symlink="true"/>
@@ -59,6 +60,7 @@
 
     <target name="run" depends="jar">
         <java fork="true" spawn="true" classname="${main-class}">
+            <arg value="${port}"></arg>
             <jvmarg value="-D&quot;file.encoding=UTF-8&quot;"/>
             <classpath>
                 <path refid="classpath"/>

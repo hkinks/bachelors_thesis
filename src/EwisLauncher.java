@@ -4,10 +4,13 @@ import org.eclipse.jetty.webapp.WebAppContext;
 
 public class EwisLauncher {
     public static void main(String[] args) throws Exception {
+        int DEFAULT_PORT = 8080;
+
         Server server = new Server();
+        int port = args.length > 0 ? Integer.valueOf(args[0]) : DEFAULT_PORT;
 
         SelectChannelConnector connector = new SelectChannelConnector();
-        connector.setPort(8080);
+        connector.setPort(port);
         server.addConnector(connector);
 
         WebAppContext context = new WebAppContext("webapp", "/");

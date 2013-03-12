@@ -206,7 +206,7 @@ function onMapClick(e) {
 		    switch(tool){
 		    	case "bt_data_tool":
 		    		var layername = "ewis:vooluvesi";
-		    		getRiverData(latlngStr, bbox, width, height, x, y, layername);
+		    		getRiverData(bbox, width, height, x, y, layername);
 		    	break;
                 default:
 
