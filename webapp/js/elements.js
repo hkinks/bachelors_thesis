@@ -339,7 +339,7 @@ $(function(){
                                 data: [result.N34, result.N30, result.N31, result.N32, result.N33]
                             },
                             {
-                                name: 'Kokku',
+                                name: 'Ärakanne',
                                 data: [result.N14, result.N10, result.N9, result.N12, result.N13]
                             }
 //                            ,
@@ -412,7 +412,7 @@ $(function(){
                                 data: [result.P34, result.P30, result.P31, result.P32, result.P33]
                             },
                             {
-                                name: 'Kokku',
+                                name: 'Ärakanne',
                                 data: [result.P14, result.P10, result.P9, result.P12, result.P13]
                             }
 //                            ,
