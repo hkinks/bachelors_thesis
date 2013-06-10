@@ -161,8 +161,8 @@ $(function(){
                     <li><a href='#tabs-1'>Tabel 1</a></li>\
                     <li><a href='#tabs-21'>Tabel 2-1</a></li>\
                     <li><a href='#tabs-22'>Tabel 2-2</a></li>\
-                    <li><a href='#tabs-3'>Graafik P</a></li>\
-                    <li><a href='#tabs-4'>Graafik N</a></li>\
+                    <li><a href='#tabs-3'>Graafik N</a></li>\
+                    <li><a href='#tabs-4'>Graafik P</a></li>\
                 </ul>\
                 <div id='tabs-1'><div class='wb-table'></div></div>\
                 <div id='tabs-21'><div class='wb-table'></div></div>\
@@ -293,24 +293,24 @@ $(function(){
                             text: 'Nitrogen runoff'
                         },
                         xAxis: {
-                            categories: ['Fallout from the air onto the surface of lakes',
-                                'Leakage from forests',
-                                'Leakage from agricultural land',
-                                'Leakage from wetlands',
-                                'Milking parlors and manure storage',
+                            categories: ['Sadenemine järvede pinnale',
+                                'Ärakanne metsadest',
+                                'Ärakanne põllumaadelt',
+                                'Ärakanne märgaladelt',
+                                'Muu',
                                 'Septic tanks',
                                 'Wastewater treatment',
                                 'Runoff and rain',
                                 'Industrial waste water',
                                 'Fish farming'],
                             title: {
-                                text: "Nitrogen"
+                                text: "Lämmastik"
                             }
                         },
                         yAxis: {
                             min: 0,
                             title: {
-                                text: 'tons per year',
+                                text: 'tonni aastas',
                                 align: 'high'
                             },
                             labels: {
@@ -335,17 +335,18 @@ $(function(){
                         },
                         series: [
                             {
-                                name: 'Natural',
-                                data: [107, 31, 635, 203, 2, 1111]
+                                name: 'Looduslik',
+                                data: [result.N34, result.N30, result.N31, result.N32, result.N33]
                             },
                             {
-                                name: 'Leakage',
-                                data: [133, 156, 947, 408, 6, 111]
-                            },
-                            {
-                                name: 'Air pollution',
-                                data: [973, 914, 4054, 732, 34, 2321]
+                                name: 'Kokku',
+                                data: [result.N14, result.N10, result.N9, result.N12, result.N13]
                             }
+//                            ,
+//                            {
+//                                name: 'Air pollution',
+//                                data: [result.N11, result.N11, result.N11, result.N11, result.N11]
+//                            }
                         ]
                     });
 
@@ -365,24 +366,24 @@ $(function(){
                             text: 'Phosphorus runoff'
                         },
                         xAxis: {
-                            categories: ['Fallout from the air onto the surface of lakes',
-                                'Leakage from forests',
-                                'Leakage from agricultural land',
-                                'Leakage from wetlands',
-                                'Milking parlors and manure storage',
+                            categories: ['Sadenemine järvede pinnale',
+                                'Ärakanne metsadest',
+                                'Ärakanne põllumaadelt',
+                                'Ärakanne märgaladelt',
+                                'Muu',
                                 'Septic tanks',
                                 'Wastewater treatment',
                                 'Runoff and rain',
                                 'Industrial waste water',
                                 'Fish farming'],
                             title: {
-                                text: "Phosphorus"
+                                text: "Fosfor"
                             }
                         },
                         yAxis: {
                             min: 0,
                             title: {
-                                text: 'tons per year',
+                                text: 'tonni aastas',
                                 align: 'high'
                             },
                             labels: {
@@ -407,17 +408,18 @@ $(function(){
                         },
                         series: [
                             {
-                                name: 'Natural',
-                                data: [107, 31, 635, 203, 2, 1111]
+                                name: 'Looduslik',
+                                data: [result.P34, result.P30, result.P31, result.P32, result.P33]
                             },
                             {
-                                name: 'Leakage',
-                                data: [133, 156, 947, 408, 6, 111]
-                            },
-                            {
-                                name: 'Air pollution',
-                                data: [973, 914, 4054, 732, 34, 2321]
+                                name: 'Kokku',
+                                data: [result.P14, result.P10, result.P9, result.P12, result.P13]
                             }
+//                            ,
+//                            {
+//                                name: 'Air pollution',
+//                                data: [result.P9, result.P9, result.P9, result.P9, result.P9, result.P9]
+//                            }
                         ]
                     });
 
