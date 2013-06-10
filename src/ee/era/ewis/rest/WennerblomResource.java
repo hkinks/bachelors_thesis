@@ -70,15 +70,21 @@ public class WennerblomResource {
         ArrayList<String> dataArray =  new ArrayList<String>(Arrays.asList(data.split("&")));
         Iterator<String> iterator = dataArray.iterator();
 
+
+        model.setB2(iterator.next());
+        model.setB3(Integer.valueOf(iterator.next()));
+        Class[] argtypes = {};
         for (String inputField : inputFields) {
-            try {
-                model.getClass().getMethod("set"+inputField).invoke(model, String.valueOf(iterator.next()));
-            } catch (IllegalAccessException e) {
-                e.printStackTrace();
-            } catch (InvocationTargetException e) {
-                e.printStackTrace();
-            } catch (NoSuchMethodException e) {
-                e.printStackTrace();
+            if(!inputField.equals("B2") && !inputField.equals("B3")){
+                try {
+                    model.getClass().getMethod("set"+inputField, double.class).invoke(model, Double.valueOf(iterator.next()));
+                } catch (IllegalAccessException e) {
+                    e.printStackTrace();
+                } catch (InvocationTargetException e) {
+                    e.printStackTrace();
+                } catch (NoSuchMethodException e) {
+                    e.printStackTrace();
+                }
             }
         }
 

@@ -47,11 +47,11 @@ public class RiverDDResource {
                 "&x=" + x +
                 "&y=" + y);
 
-        System.out.println(url);
 
         /*urli p2ring ja jsoni lugemine*/
         URLReader urlReader = new URLReader(url);
         JSONObject jsonObject = urlReader.getJSONOuptut();
+        System.out.println(urlReader.getOutput());
         /*kui ei 6nnestu lugeda ja jsoni objekti ei tagastata*/
         if (jsonObject == null) return null;
 

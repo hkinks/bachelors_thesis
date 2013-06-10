@@ -216,6 +216,7 @@ function onMapClick(e) {
 	}
 }
 
+var riverFeatureID;
 function getRiverData(bbox, width, height, x, y, layername){
     var resturl = "rest/riverdd/layername="+layername+
         "&bbox="+bbox+
@@ -235,6 +236,7 @@ function getRiverData(bbox, width, height, x, y, layername){
             $("#length").val(result.length);
             $("#width").val(result.width);
             $("#m_index").val(result.m_index);
+            riverFeatureID=result.code;
         }
     });
 }

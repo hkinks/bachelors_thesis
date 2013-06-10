@@ -19,6 +19,12 @@ function getWbData(data) {
 
 /*initialize buttons, windows etc*/
 function initElements() {
+
+
+    for(var i = 0; i < inputFields.length; i += 1){
+        $("#"+inputFields[i]).val("");
+    }
+
     /*alguses peidetavad aknad*/
     $("#window-riverdd").hide();
     $("#window-wennerblom").hide();
@@ -53,7 +59,7 @@ function initElements() {
     $("#bt_module_2").click(function () {     //wennerblom
         $("#window-wennerblom").toggle();
         $(".wb-results").toggle();
-        getWbData("keila1");
+
     });
 
     $("#bt_rivers").click(function () {      //j6gede valik
@@ -111,6 +117,7 @@ function riverdd() {
             dataType: "json",
             success: function (result) {
                 $("#riverdd-result").text(result.distance + " m")
+                getFeature("ewis:vooluvesi", "vooluvesi.23");
             }
         });
     });
@@ -125,7 +132,6 @@ $(function(){
 
     /*------Wennerblomi moodul------*/
 
-    getWbData("keila1");
     /*arvuta nupp*/
     res_counter=0; // tulemuste loendur
     $("#bt_wb_calc").click(function(){
