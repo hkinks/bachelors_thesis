@@ -1,5 +1,6 @@
 var map, popup;
 
+var HOST = "http://hkinks.era.ee";
 
 /*geojson style and highlighting functions*/
 function style(feature) {
@@ -40,7 +41,7 @@ function onEachFeature(feature, layer) {
 }
 function getFeature(layer, feature) {
 
-    var geoJsonUrl = "http://ewis.servebeer.com/geoserver/ewis/ows" +
+    var geoJsonUrl = HOST+"/geoserver/ewis/ows" +
         "?service=WFS" +
         "&version=1.0.0" +
         "&request=GetFeature" +
@@ -75,26 +76,27 @@ crs.scale = function(zoom) {
 };
 
 // wms template
-//var heitvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+//var heitvesi = new L.TileLayer.WMS(HOST+"/geoserver/ewis/wms", {
 //    layers: 'ewis:heitvesi',
 //    format: 'image/png',
 //    transparent: true
 //});
 
 //gwc wms
-//var vooluvesi = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+//var vooluvesi = new L.TileLayer.WMS(HOST+"/geoserver/ewis/wms", {
 //    layers: 'ewis:vooluvesi',
 //    format: 'image/png',
 //    transparent: true
 //});
 
-var jarv = new L.TileLayer.WMS("http://ewis.servebeer.com/geoserver/ewis/wms", {
+
+var jarv = new L.TileLayer.WMS(HOST+"/geoserver/ewis/wms", {
     layers: 'ewis:kr_jarv_marts2011',
     format: 'image/png',
     transparent: true
 });
 
-var corine = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Acorine2006@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var corine = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Acorine2006@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -102,7 +104,7 @@ var corine = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tm
     tileSize: 256
 });
 
-var vooluvesi = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Avooluvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var vooluvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avooluvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -110,7 +112,7 @@ var vooluvesi = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service
     tileSize: 256
 });
 
-var heitvesi = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Aheitvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var heitvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Aheitvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -118,7 +120,7 @@ var heitvesi = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/
     tileSize: 256
 });
 
-var subbasins = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Aalamvalgalad_ktk@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var subbasins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Aalamvalgalad_ktk@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -126,7 +128,7 @@ var subbasins = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service
     tileSize: 256
 });
 
-var basins = new L.TileLayer("http://ewis.servebeer.com/geoserver/gwc/service/tms/1.0.0/ewis%3Avalgalad@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var basins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avalgalad@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
