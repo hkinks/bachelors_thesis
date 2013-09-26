@@ -1,5 +1,6 @@
 package ee.era.ewis.rest;
 
+import ee.era.ewis.EwisLauncher;
 import ee.era.ewis.model.River;
 import ee.era.ewis.model.RiverDDModel;
 import org.json.JSONException;
@@ -32,7 +33,7 @@ public class RiverDDResource {
                           @PathParam("x") int x,
                           @PathParam("y") int y) throws IOException, JSONException {
         /*geoserveri wms-i urli moodustamine saadud parameetritest*/
-        URL url = new URL("http://ewis.servebeer.com/geoserver/ewis/wms?service=WMS"+
+        URL url = new URL("http://"+ EwisLauncher.HOST +"/geoserver/ewis/wms?service=WMS"+
                 "&version=1.1.0" +
                 "&request=GetFeatureInfo" +
                 "&layers=" + layername +

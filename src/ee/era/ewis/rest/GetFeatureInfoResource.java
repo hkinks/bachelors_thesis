@@ -1,5 +1,7 @@
 package ee.era.ewis.rest;
 
+import ee.era.ewis.EwisLauncher;
+
 import javax.ws.rs.GET;
 import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
@@ -23,7 +25,7 @@ public class GetFeatureInfoResource {
                                          @PathParam("width") int width,
                                          @PathParam("x") int x,
                                          @PathParam("y") int y) throws MalformedURLException {
-        URL url = new URL("http://ewis.servebeer.com/geoserver/ewis/wms?service=WMS"+
+        URL url = new URL("http://"+ EwisLauncher.HOST +"/geoserver/ewis/wms?service=WMS"+
                 "&version=1.1.0" +
                 "&request=GetFeatureInfo" +
                 "&layers=" + layername +
