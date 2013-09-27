@@ -8,7 +8,7 @@
     <property name="jar.dir" value="${build.dir}/jar"/>
     <property name="config.dir" value="config"/>
     <property name="webapp.dir" value="webapp"/>
-    <property name="main-class" value="EwisLauncher"/>
+    <property name="main-class" value="ee.era.ewis.EwisLauncher"/>
     <property name="port" value="8080"/>
 
     <target name="fetch-jars" depends="install-ivy">
@@ -60,7 +60,7 @@
 
     <target name="run" depends="jar">
         <java fork="true" spawn="true" classname="${main-class}">
-            <arg value="${port}"></arg>
+            <arg value="${port}"/>
             <jvmarg value="-D&quot;file.encoding=UTF-8&quot;"/>
             <classpath>
                 <path refid="classpath"/>
