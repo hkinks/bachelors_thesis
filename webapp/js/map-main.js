@@ -1,6 +1,6 @@
 var map, popup;
 
-var HOST = "http://hkinks.era.ee";
+var HOST = "http://ewis.pld.ttu.ee";
 
 /*geojson style and highlighting functions*/
 function style(feature) {
