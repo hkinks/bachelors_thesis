@@ -90,13 +90,7 @@ crs.scale = function(zoom) {
 //});
 
 
-var jarv = new L.TileLayer.WMS(HOST+"/geoserver/ewis/wms", {
-    layers: 'ewis:kr_jarv_marts2011',
-    format: 'image/png',
-    transparent: true
-});
-
-var corine = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Acorine2006@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var jarv = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Ajarv_shp@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -104,7 +98,7 @@ var corine = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Acorin
     tileSize: 256
 });
 
-var vooluvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avooluvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var corine = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Acorine_shp2006@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -112,7 +106,7 @@ var vooluvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avo
     tileSize: 256
 });
 
-var heitvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Aheitvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var vooluvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avooluvesi_shp@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -120,7 +114,7 @@ var heitvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Ahei
     tileSize: 256
 });
 
-var subbasins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Aalamvalgalad_ktk@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var heitvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Aheitvesi_shp@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
@@ -128,7 +122,15 @@ var subbasins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Aal
     tileSize: 256
 });
 
-var basins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avalgalad@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var subbasins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Aalamvalgalad_shp@EPSG%3A3301@png/{z}/{x}/{y}.png",
+    {tms: true,
+    noWrap: true,
+    reuseTiles: true,
+    updateWhenIdle: true,
+    tileSize: 256
+});
+
+var basins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avalgalad_shp@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,

@@ -1,14 +1,12 @@
 package ee.era.ewis.rest;
 
-import ee.era.ewis.EwisLauncher;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
 public class PSQLConnection {
-    final static String HOST = EwisLauncher.HOST +":5432";
+    final static String HOST = "ewis.pld.ttu.ee:5432";
     final static String DB = "ewis";
     final static String USER = "ewis";
     final static String PW = "A11ik45";
