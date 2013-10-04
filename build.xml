@@ -67,6 +67,7 @@
                 <path location="${jar.dir}/${ant.project.name}.jar"/>
             </classpath>
         </java>
+
     </target>
 
     <target name="kill">

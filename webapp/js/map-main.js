@@ -153,9 +153,10 @@ var baseLayers = {
 };
 
 var overlays = {
-    "Corine": corine,
+/*For enabling corine and alamvalgalad, geoserver must be configured*/
+    //"Corine": corine,
     "Valgalad": basins,
-    "Alamvalgalad": subbasins,
+    //"Alamvalgalad": subbasins,
     "Heitvesi": heitvesi,
     "Järved": jarv,
     "Jõed": vooluvesi
