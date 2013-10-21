@@ -117,7 +117,7 @@ function riverdd() {
             dataType: "json",
             success: function (result) {
                 $("#riverdd-result").text(result.distance + " m")
-                getFeature("ewis:vooluvesi", "vooluvesi.23");
+                getFeature("ewis:vooluvesi_shp", "vooluvesi.23");
             }
         });
     });

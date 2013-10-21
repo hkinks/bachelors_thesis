@@ -3,6 +3,7 @@ package ee.era.ewis.rest;
 import ee.era.ewis.EwisLauncher;
 import ee.era.ewis.model.River;
 import ee.era.ewis.model.RiverDDModel;
+import org.apache.log4j.Logger;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
@@ -19,6 +20,9 @@ import java.sql.SQLException;
 @Path("riverdd")
 @Produces("application/json")
 public class RiverDDResource {
+
+    static Logger logger = Logger.getLogger(RiverDDResource.class.getName());
+
     @GET
     @Path("layername={layername}" +
             "&bbox={bbox}" +
@@ -52,7 +56,8 @@ public class RiverDDResource {
         /*urli p2ring ja jsoni lugemine*/
         URLReader urlReader = new URLReader(url);
         JSONObject jsonObject = urlReader.getJSONOuptut();
-        System.out.println(urlReader.getOutput());
+        //System.out.println(urlReader.getOutput());
+        logger.debug(url);
         /*kui ei 6nnestu lugeda ja jsoni objekti ei tagastata*/
         if (jsonObject == null) return null;
 

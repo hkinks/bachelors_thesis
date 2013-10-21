@@ -210,7 +210,7 @@ function onMapClick(e) {
 			if (classList[j] != "selected") continue;
 		    switch(tool){
 		    	case "bt_data_tool":
-		    		var layername = "ewis:vooluvesi";
+		    		var layername = "ewis:vooluvesi_shp";
 		    		getRiverData(bbox, width, height, x, y, layername);
 		    	break;
                 default:
