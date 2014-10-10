@@ -106,7 +106,7 @@ var corine = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Acorin
     tileSize: 256
 });
 
-var vooluvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avooluvesip@EPSG%3A3301@png/{z}/{x}/{y}.png",
+var vooluvesi = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avooluvesi@EPSG%3A3301@png/{z}/{x}/{y}.png",
     {tms: true,
     noWrap: true,
     reuseTiles: true,
