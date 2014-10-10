@@ -19,8 +19,6 @@ function getWbData(data) {
 
 /*initialize buttons, windows etc*/
 function initElements() {
-
-
     for(var i = 0; i < inputFields.length; i += 1){
         $("#"+inputFields[i]).val("");
     }
