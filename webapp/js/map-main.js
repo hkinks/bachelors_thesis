@@ -138,6 +138,7 @@ var basins = new L.TileLayer(HOST+"/geoserver/gwc/service/tms/1.0.0/ewis%3Avalga
     tileSize: 256
 });
 
+// bounds: http://tiles.maaamet.ee/tm/s/1.0.0/kaart/
 var maaamet = new L.TileLayer("http://tiles.maaamet.ee/tm/s/1.0.0/kaart/{z}/{x}/{y}.png",
     {tms: true,
     reuseTiles: true,
@@ -210,7 +211,7 @@ function onMapClick(e) {
 			if (classList[j] != "selected") continue;
 		    switch(tool){
 		    	case "bt_data_tool":
-		    		var layername = "ewis:vooluvesi_shp";
+		    		var layername = "ewis:vooluvesi";
 		    		getRiverData(bbox, width, height, x, y, layername);
 		    	break;
                 default:
